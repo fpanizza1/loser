@@ -57,9 +57,14 @@ pub fn scan_barcode() {
     request("barcode");
 }
 
-/// Opens the camera for a photo of the nutrition table.
+/// Opens the camera for a photo of the nutrition table or plate.
 pub fn take_photo() {
     request("photo");
+}
+
+/// Opens the system photo picker to upload an existing photo.
+pub fn pick_photo() {
+    request("pick-photo");
 }
 
 /// Asks for Health Connect's step permission (shows its dialog when not yet granted).

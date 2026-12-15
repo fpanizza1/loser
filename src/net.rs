@@ -40,8 +40,33 @@ pub struct Label {
     pub notes: Option<String>,
 }
 
-/// Sends a label photo (JPEG bytes) to the scan endpoint.
-pub fn scan_label(endpoint: &str, token: &str, jpeg: &[u8]) -> Result<Label, String> {
+/// One food item the model spotted on a plate.
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct PlateItem {
+    pub name: String,
+    pub grams: Option<f64>,
+    pub kcal: f64,
+    pub protein: Option<f64>,
+    pub carbs: Option<f64>,
+    pub fat: Option<f64>,
+}
+
+/// What the plate scan estimates from a photo of a meal.
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct Plate {
+    pub name: Option<String>,
+    #[serde(default)]
+    pub items: Vec<PlateItem>,
+    pub kcal: Option<f64>,
+    pub protein: Option<f64>,
+    pub carbs: Option<f64>,
+    pub fat: Option<f64>,
+    /// "high", "medium" or "low".
+    pub confidence: Option<String>,
+    pub notes: Option<String>,
+}
+
+fn post_scan<T: serde::de::DeserializeOwned>(endpoint: &str, token: &str, path: &str, jpeg: &[u8]) -> Result<T, String> {
     use base64::Engine;
     if endpoint.trim().is_empty() {
         return Err("Set the scan endpoint in Settings first".into());
@@ -50,7 +75,7 @@ pub fn scan_label(endpoint: &str, token: &str, jpeg: &[u8]) -> Result<Label, Str
         "image": base64::engine::general_purpose::STANDARD.encode(jpeg),
         "media_type": "image/jpeg",
     });
-    let url = format!("{}/v1/label", endpoint.trim().trim_end_matches('/'));
+    let url = format!("{}{path}", endpoint.trim().trim_end_matches('/'));
     let mut resp = agent(60)
         .post(&url)
         .header("Authorization", &format!("Bearer {}", token.trim()))
@@ -68,4 +93,14 @@ pub fn scan_label(endpoint: &str, token: &str, jpeg: &[u8]) -> Result<Label, Str
         });
     }
     serde_json::from_str(&text).map_err(|e| format!("Unexpected answer from the scan endpoint: {e}"))
+}
+
+/// Sends a label photo (JPEG bytes) to the scan endpoint.
+pub fn scan_label(endpoint: &str, token: &str, jpeg: &[u8]) -> Result<Label, String> {
+    post_scan(endpoint, token, "/v1/label", jpeg)
+}
+
+/// Sends a plate photo (JPEG bytes) to the scan endpoint.
+pub fn scan_plate(endpoint: &str, token: &str, jpeg: &[u8]) -> Result<Plate, String> {
+    post_scan(endpoint, token, "/v1/plate", jpeg)
 }

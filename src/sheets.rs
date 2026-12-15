@@ -6,8 +6,8 @@ use rune::{El, InputMode, ScrollSpec, Tx, col, el, row, text, text_input};
 use crate::data::{Event, Kind, Units};
 use crate::search::{self, Hit};
 use crate::theme::*;
-use crate::view::{BACKSPACE, BARCODE, Frame, amount_text};
-use crate::{AmountMode, AmountOf, AmountSheet, KcalMode, KcalSheet, Screen, State, data};
+use crate::view::{BACKSPACE, BARCODE, Frame, LABEL_ICON, PHOTO_ICON, PLATE_ICON, amount_text};
+use crate::{AmountMode, AmountOf, AmountSheet, KcalMode, KcalSheet, ScanKind, Screen, State, data};
 
 /// A 3 × 4 keypad. The bottom-left key is `.` (decimals), `±` (sign) or nothing.
 fn pad(key: &str, corner: Option<char>, on: fn(&mut State, char)) -> El {
@@ -88,12 +88,12 @@ pub fn kcal(s: &State, k: &KcalSheet, fr: &Frame) -> El {
         .fill(pal.bg)
         .border(1.0, pal.line)
         .role("button")
-        .label("Scan a barcode")
+        .label("Scan")
         .press_scale(0.92)
         .child(rune::icon(&BARCODE, 20.0).color(pal.text))
         .on_press(|s: &mut State| {
             let then = if s.kcal_sheet().is_some_and(|k| k.mode == KcalMode::Pick) { AmountMode::Pick } else { AmountMode::Log };
-            s.start_scan(then);
+            s.open_scan_menu(then);
         });
     let search_field = field(&k.search, "search", "Search foods and meals", InputMode::Search, |s| s.kcal_sheet().map(|k| &mut k.search))
         .grow(1.0);
@@ -400,6 +400,73 @@ pub fn actions(s: &State, id: &str, _fr: &Frame) -> El {
                     s.stack.pop();
                     s.delete_entry(&d, tx);
                 }),
+        )
+}
+
+// Scan options: barcode, label (camera or photo upload), and plate.
+
+pub fn scan_menu(_s: &State, then: &AmountMode, _fr: &Frame) -> El {
+    let pal = p();
+    let option = |key: &str, icon: &'static rune::Icon, title: &str, hint: &str| {
+        let mut r = row()
+            .key(key.to_owned())
+            .grow(1.0)
+            .h(56.0)
+            .px(16.0)
+            .center_y()
+            .gap(12.0)
+            .radius(RADIUS)
+            .fill(pal.raised)
+            .border(1.0, pal.line)
+            .press_scale(0.97)
+            .role("button")
+            .label(title.to_owned())
+            .child(rune::icon(icon, 20.0).color(pal.text))
+            .child(text(title.to_owned()).font(BODY_STRONG).color(pal.text).nowrap());
+        if !hint.is_empty() {
+            r = r.child(el().grow(1.0)).child(text(hint.to_owned()).font(SMALL).color(pal.muted).nowrap());
+        }
+        r
+    };
+    let upload_btn = |key: &str, a11y: &str| {
+        row()
+            .key(key.to_owned())
+            .h(56.0)
+            .px(14.0)
+            .center()
+            .gap(6.0)
+            .radius(RADIUS)
+            .fill(pal.bg)
+            .border(1.0, pal.line)
+            .press_scale(0.96)
+            .role("button")
+            .label(a11y.to_owned())
+            .child(rune::icon(&PHOTO_ICON, 18.0).color(pal.text))
+            .child(text("Upload").font(SMALL).color(pal.text).nowrap())
+    };
+    let (t1, t2, t3, t4, t5) = (then.clone(), then.clone(), then.clone(), then.clone(), then.clone());
+    col()
+        .w_full()
+        .gap(10.0)
+        .child(text("Scan").font(TITLE).color(pal.text).pb(4.0))
+        .child(
+            option("scan-opt-barcode", &BARCODE, "Scan barcode", "EAN / UPC")
+                .w_full()
+                .on_press(move |s: &mut State| s.start_barcode_scan(t1.clone())),
+        )
+        .child(
+            row()
+                .w_full()
+                .gap(8.0)
+                .child(option("scan-opt-label", &LABEL_ICON, "Scan label", "").on_press(move |s: &mut State| s.start_photo_scan(ScanKind::Label, t2.clone(), false)))
+                .child(upload_btn("scan-opt-label-upload", "Upload label photo").on_press(move |s: &mut State| s.start_photo_scan(ScanKind::Label, t3.clone(), true))),
+        )
+        .child(
+            row()
+                .w_full()
+                .gap(8.0)
+                .child(option("scan-opt-plate", &PLATE_ICON, "Scan plate", "").on_press(move |s: &mut State| s.start_photo_scan(ScanKind::Plate, t4.clone(), false)))
+                .child(upload_btn("scan-opt-plate-upload", "Upload plate photo").on_press(move |s: &mut State| s.start_photo_scan(ScanKind::Plate, t5.clone(), true))),
         )
 }
 

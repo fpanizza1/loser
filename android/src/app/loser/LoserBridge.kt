@@ -1,6 +1,7 @@
 package app.loser
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -33,6 +34,7 @@ object LoserBridge {
     private const val REQUEST_PHOTO = 0x105E
     private const val REQUEST_STEPS = 0x105F
     private const val REQUEST_STEPS_SETTINGS = 0x1060
+    private const val REQUEST_PICK_PHOTO = 0x1061
     private var stepsAskedAt = 0L
     private val STEPS = setOf(HealthPermission.getReadPermission(StepsRecord::class))
     private const val AUTHORITY = "app.loser.files"
@@ -127,6 +129,7 @@ object LoserBridge {
                         when {
                             what == "barcode" -> scan(a)
                             what == "photo" -> photo(a)
+                            what == "pick-photo" -> pickPhoto(a)
                             what.startsWith("share:") -> share(a, File(what.removePrefix("share:")))
                         }
                     } catch (e: Throwable) {
@@ -172,6 +175,31 @@ object LoserBridge {
         a.startActivityForResult(intent, REQUEST_PHOTO)
     }
 
+    @Suppress("DEPRECATION")
+    private fun pickPhoto(a: Activity) {
+        val getContent = Intent(Intent.ACTION_GET_CONTENT)
+            .setType("image/*")
+            .addCategory(Intent.CATEGORY_OPENABLE)
+        val primary = if (android.os.Build.VERSION.SDK_INT >= 33) {
+            Intent(MediaStore.ACTION_PICK_IMAGES).setType("image/*")
+        } else {
+            getContent
+        }
+        try {
+            a.startActivityForResult(primary, REQUEST_PICK_PHOTO)
+        } catch (_: ActivityNotFoundException) {
+            if (primary === getContent) {
+                nativeCancelled("No photo picker")
+                return
+            }
+            try {
+                a.startActivityForResult(getContent, REQUEST_PICK_PHOTO)
+            } catch (_: ActivityNotFoundException) {
+                nativeCancelled("No photo picker")
+            }
+        }
+    }
+
     fun onActivityResult(a: Activity, requestCode: Int, resultCode: Int, data: Intent?): Boolean {
         if (requestCode == REQUEST_STEPS) {
             try {
@@ -198,6 +226,28 @@ object LoserBridge {
                 } catch (e: Throwable) {
                     logError("Steps after settings", e)
                     nativeStepsAccess(2)
+                }
+            }.start()
+            return true
+        }
+        if (requestCode == REQUEST_PICK_PHOTO) {
+            val uri = data?.data
+            if (resultCode != Activity.RESULT_OK || uri == null) {
+                nativeCancelled("")
+                return true
+            }
+            Thread {
+                val dir = File(a.cacheDir, "photos").apply { mkdirs() }
+                val tmp = File(dir, "picked.img").apply { delete() }
+                try {
+                    a.contentResolver.openInputStream(uri)?.use { input ->
+                        FileOutputStream(tmp).use { output -> input.copyTo(output) }
+                    } ?: error("Couldn't read the photo")
+                    nativePhoto(shrink(a, tmp).absolutePath)
+                } catch (e: Exception) {
+                    nativeCancelled(e.message ?: "Couldn't read the photo")
+                } finally {
+                    tmp.delete()
                 }
             }.start()
             return true
@@ -233,7 +283,10 @@ object LoserBridge {
         val scale = LONG_SIDE.toFloat() / max(raw.width, raw.height)
         val m = Matrix()
         if (scale < 1f) m.postScale(scale, scale)
-        when (ExifInterface(f.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
+        val orientation = runCatching {
+            ExifInterface(f.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+        }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
+        when (orientation) {
             ExifInterface.ORIENTATION_ROTATE_90 -> m.postRotate(90f)
             ExifInterface.ORIENTATION_ROTATE_180 -> m.postRotate(180f)
             ExifInterface.ORIENTATION_ROTATE_270 -> m.postRotate(270f)

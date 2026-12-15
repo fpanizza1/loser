@@ -8,7 +8,7 @@ use crate::data::{self, Item, Sex, Units};
 use crate::search::{self, Hit};
 use crate::theme::*;
 use crate::view::{Frame, amount_text};
-use crate::{AmountMode, KcalMode, MealForm, MealMode, ProductForm, ProfileForm, ScanScreen, ScanStage, Screen, State, calc, parse};
+use crate::{AmountMode, KcalMode, MealForm, MealMode, PlateForm, ProductForm, ProfileForm, ScanKind, ScanScreen, ScanStage, Screen, State, calc, parse};
 
 /// Header, a scrolling body, and an optional footer kept above the keyboard.
 fn shell(fr: &Frame, head: El, body: El, footer: Option<El>) -> El {
@@ -158,6 +158,88 @@ pub fn product(s: &State, f: &ProductForm, fr: &Frame) -> El {
     let _ = s;
     let save = button(label, true).key("p-save").opacity(if ready { 1.0 } else { 0.4 }).on_press(|s: &mut State| s.save_product());
     shell(fr, header(title, action), body, Some(save))
+}
+
+// The plate estimate confirm screen.
+
+pub fn plate(s: &State, f: &PlateForm, fr: &Frame) -> El {
+    let pal = p();
+    let mut body = col().w_full().gap(14.0).pt(6.0);
+    let conf = f.confidence.as_deref().unwrap_or("medium");
+    let mut card = col()
+        .w_full()
+        .padding(12.0)
+        .gap(4.0)
+        .radius(RADIUS)
+        .fill(pal.card)
+        .border(1.0, if conf == "high" { pal.line } else { pal.warn })
+        .child(text(format!("Confidence: {conf}")).font(BODY_STRONG).color(if conf == "high" { pal.text } else { pal.warn }));
+    if let Some(n) = &f.notes {
+        card = card.child(note(n, pal.muted));
+    }
+    body = body.child(card);
+    body = body.child(labelled("Meal", &f.name, "pl-name", "Lunch", InputMode::Text, |s| s.plate_form_mut().map(|f| &mut f.name)));
+
+    let (kcal, pr, c, fat) = (parse(&f.kcal), parse(&f.p), parse(&f.c), parse(&f.f));
+    let consistent = match (kcal, pr, c, fat) {
+        (Some(k), Some(p_), Some(c_), Some(f_)) => Some((calc::kcal_consistent(k, p_, c_, f_), 4.0 * p_ + 4.0 * c_ + 9.0 * f_)),
+        _ => None,
+    };
+    let bad = consistent.is_some_and(|(ok, _)| !ok);
+    let warn_border = if bad { pal.warn } else { pal.line };
+    let big = |label: &str, e: &TextEdit, key: &str, lens: Lens| {
+        col()
+            .grow(1.0)
+            .gap(6.0)
+            .child(text(label.to_owned()).font(SMALL).color(pal.muted))
+            .child(input(e, key, "0", InputMode::Decimal, lens).border(1.0, warn_border).py(16.0))
+    };
+    body = body
+        .child(caps("Estimated total"))
+        .child(row().w_full().gap(10.0).child(big("kcal", &f.kcal, "pl-kcal", |s| s.plate_form_mut().map(|f| &mut f.kcal))).child(big("Protein g", &f.p, "pl-p", |s| s.plate_form_mut().map(|f| &mut f.p))))
+        .child(row().w_full().gap(10.0).child(big("Carbs g", &f.c, "pl-c", |s| s.plate_form_mut().map(|f| &mut f.c))).child(big("Fat g", &f.f, "pl-f", |s| s.plate_form_mut().map(|f| &mut f.f))));
+    if let Some((false, est)) = consistent {
+        body = body.child(note(&format!("Macros add up to {} kcal, not {}.", whole(est), whole(kcal.unwrap_or(0.0))), pal.warn));
+    }
+
+    if !f.items.is_empty() {
+        let mut items = col().w_full();
+        for (i, item) in f.items.iter().enumerate() {
+            let grams = item.grams.filter(|g| *g > 0.0).map(|g| amount_text(s, g, false)).unwrap_or_default();
+            items = items.child(
+                row()
+                    .key(format!("pl-item-{i}"))
+                    .w_full()
+                    .h(48.0)
+                    .center_y()
+                    .gap(10.0)
+                    .border_sides([0.0, 0.0, 1.0, 0.0], pal.line)
+                    .child(text(item.name.clone()).font(BODY).color(pal.text).truncate().shrink())
+                    .child(el().grow(1.0))
+                    .child(if grams.is_empty() { el() } else { text(grams).font(SMALL).color(pal.muted).nowrap() })
+                    .child(text(whole(item.kcal)).font(BODY_STRONG).color(pal.text).w(48.0))
+                    .child(
+                        row()
+                            .key(format!("pl-item-x-{i}"))
+                            .size(36.0, 44.0)
+                            .center()
+                            .role("button")
+                            .label("Remove")
+                            .child(rune::icon(&rune_kit::glyphs::CLOSE, 14.0).color(pal.muted))
+                            .on_press(move |s: &mut State| s.remove_plate_item(i)),
+                    ),
+            );
+        }
+        body = body.child(caps("Estimated items")).child(items);
+    }
+
+    let ready = State::check_plate(f).is_ok();
+    let label = match f.then {
+        AmountMode::Pick => "Add to meal",
+        _ => "Log",
+    };
+    let save = button(label, true).key("pl-save").opacity(if ready { 1.0 } else { 0.4 }).on_press(|s: &mut State, tx: &mut Tx| s.submit_plate(tx));
+    shell(fr, header("Check the plate", None), body, Some(save))
 }
 
 // The meal editor.
@@ -396,7 +478,7 @@ pub fn profile(s: &State, f: &ProfileForm, setup: bool, fr: &Frame) -> El {
                 tx.set_color_scheme(crate::scheme(v));
             }),
         ));
-        body = body.child(section("AI label reading", providers(f)));
+        body = body.child(section("AI scanning", providers(f)));
 
 
         body = body.child(section(
@@ -474,7 +556,7 @@ fn providers(f: &ProfileForm) -> El {
             fields = fields.child(
                 row()
                     .gap(16.0)
-                    .child(link("prov-use", "Use for labels").on_press(move |s: &mut State| {
+                    .child(link("prov-use", "Use for scanning").on_press(move |s: &mut State| {
                         if let Some(f) = s.profile() {
                             f.close_provider();
                             if f.providers.get(&prov).is_some_and(|c| c.is_set(prov)) {
@@ -501,13 +583,24 @@ fn providers(f: &ProfileForm) -> El {
 
 pub fn scan(s: &State, sc: &ScanScreen, fr: &Frame) -> El {
     let pal = p();
-    let has_ai = s.store.settings.provider.is_some_and(|p| s.store.settings.providers.get(&p).is_some_and(|c| c.is_set(p)));
+    let has_ai = s.has_ai();
+    let is_plate = sc.kind == ScanKind::Plate;
+    let title = match sc.kind {
+        ScanKind::Barcode => "Scan barcode",
+        ScanKind::Label => "Scan label",
+        ScanKind::Plate => "Scan plate",
+    };
     let big = |t: &str| text(t.to_owned()).font(TITLE).color(pal.text).wrap();
-    let photo = || button("Photograph label", true).key("sc-photo").on_press(|s: &mut State| s.take_photo());
+    let photo = || {
+        button(if is_plate { "Photograph plate" } else { "Photograph label" }, true)
+            .key("sc-photo")
+            .on_press(|s: &mut State| s.take_photo())
+    };
+    let upload = || button("Upload photo", false).key("sc-upload").on_press(|s: &mut State| s.pick_photo());
     let by_hand = || button("Type it in", false).key("sc-hand").on_press(|s: &mut State| s.scan_by_hand());
     let rescan = || button("Scan barcode", false).key("sc-rescan").on_press(|s: &mut State| s.rescan_barcode());
     let settings = || {
-        button("Add an AI provider", false).key("sc-settings").on_press(|s: &mut State| {
+        button("Add an AI provider", true).key("sc-settings").on_press(|s: &mut State| {
             let mut f = s.profile_form();
             f.open = None;
             s.stack.push(Screen::Profile(f, false));
@@ -516,33 +609,78 @@ pub fn scan(s: &State, sc: &ScanScreen, fr: &Frame) -> El {
     let mut body = col().w_full().gap(12.0).pt(24.0);
     match &sc.stage {
         ScanStage::Barcode => body = body.child(big("Scanning…")),
-        ScanStage::Choose => {
-            body = body.child(big("No barcode"));
-            if !cfg!(target_os = "android") {
-                body = body.child(input(&sc.typed, "sc-code", "Type a barcode", InputMode::Numeric, |s| s.scan().map(|x| &mut x.typed)).on_submit(|s: &mut State, _: &mut Tx| {
-                    let code = s.scan().map(|x| x.typed.text.clone()).unwrap_or_default();
-                    s.got_barcode(code);
-                }));
+        ScanStage::NoAi => {
+            if has_ai {
+                body = body.child(big(title)).child(photo()).child(upload());
+            } else {
+                body = body
+                    .child(big("AI provider needed"))
+                    .child(note("Add an API key in Settings to scan labels and plates.", pal.muted))
+                    .child(settings());
             }
-            body = body.child(if has_ai { photo() } else { settings() }).child(rescan()).child(by_hand());
+            if !is_plate {
+                body = body.child(by_hand());
+            }
         }
+        ScanStage::Choose => match sc.kind {
+            ScanKind::Barcode => {
+                body = body.child(big("No barcode"));
+                if !cfg!(target_os = "android") {
+                    body = body.child(input(&sc.typed, "sc-code", "Type a barcode", InputMode::Numeric, |s| s.scan().map(|x| &mut x.typed)).on_submit(|s: &mut State, _: &mut Tx| {
+                        let code = s.scan().map(|x| x.typed.text.clone()).unwrap_or_default();
+                        s.got_barcode(code);
+                    }));
+                }
+                if has_ai {
+                    body = body.child(photo()).child(upload());
+                } else {
+                    body = body.child(settings());
+                }
+                body = body.child(rescan()).child(by_hand());
+            }
+            ScanKind::Label => {
+                body = body.child(big("Scan label"));
+                if has_ai {
+                    body = body.child(photo()).child(upload());
+                } else {
+                    body = body.child(settings());
+                }
+                body = body.child(by_hand());
+            }
+            ScanKind::Plate => {
+                body = body.child(big("Scan plate"));
+                if has_ai {
+                    body = body.child(photo()).child(upload());
+                } else {
+                    body = body.child(settings());
+                }
+            }
+        },
         ScanStage::NotFound => {
             body = body.child(big("Not found")).child(note(sc.barcode.as_deref().unwrap_or(""), pal.muted));
-            if !has_ai {
-                body = body.child(settings());
+            if has_ai {
+                body = body.child(photo()).child(upload());
             } else {
-                body = body.child(photo());
+                body = body.child(settings());
             }
             body = body.child(by_hand());
         }
-        ScanStage::Camera => body = body.child(big("Photograph the nutrition table")),
-        ScanStage::Reading => body = body.child(big("Reading…")),
+        ScanStage::Camera => body = body.child(big(if is_plate { "Photograph your plate" } else { "Photograph the nutrition table" })),
+        ScanStage::Picking => body = body.child(big("Choose a photo")),
+        ScanStage::Reading => body = body.child(big(if is_plate { "Estimating…" } else { "Reading…" })),
         ScanStage::Failed(msg) => {
             body = body.child(note(msg, pal.warn));
-            body = body.child(if has_ai { photo() } else { settings() }).child(by_hand());
+            if has_ai {
+                body = body.child(photo()).child(upload());
+            } else {
+                body = body.child(settings());
+            }
+            if !is_plate {
+                body = body.child(by_hand());
+            }
         }
     }
-    shell(fr, header("Scan", None), body, None)
+    shell(fr, header(title, None), body, None)
 }
 
 // Products and meals.

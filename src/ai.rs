@@ -1,13 +1,14 @@
-//! Reading a nutrition label with an AI model. One prompt and one schema; each provider gets the
-//! request shape it takes. The person picks a provider and pastes their own key in Settings; the
-//! key stays in the app's private storage and goes only to that provider.
+//! Reading a nutrition label or estimating a plate of food with an AI model. One prompt and one
+//! schema each; each provider gets the request shape it takes. The person picks a provider and
+//! pastes their own key in Settings; the key stays in the app's private storage and goes only to
+//! that provider.
 
 use std::time::Duration;
 
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 
-use crate::net::Label;
+use crate::net::{Label, Plate};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -72,7 +73,7 @@ impl ProviderCfg {
     }
 }
 
-const PROMPT: &str = "This photo should show the nutrition facts table of a packaged food. Read it and return the values \
+const LABEL_PROMPT: &str = "This photo should show the nutrition facts table of a packaged food. Read it and return the values \
 per 100 g (or per 100 ml for drinks: set per_100 to \"ml\"). If the table only gives values per serving, convert them to \
 per 100 using the stated serving weight and say so in notes. If energy is only in kJ, convert to kcal (divide by 4.184). \
 Use null for anything the label doesn't show; never guess numbers that aren't printed. List the serving sizes the label \
@@ -80,7 +81,15 @@ states, with their weight in grams. name and brand only if printed on the visibl
 high when the table is sharp and complete, medium when some values were hard to read, low when much is unreadable or \
 this isn't a nutrition table (then explain in notes). Return only the JSON.";
 
-fn schema() -> Value {
+const PLATE_PROMPT: &str = "This photo should show a plate, bowl, or meal of food. Identify each visible food item, \
+estimate its portion weight in grams, and estimate its calories (kcal) and macros (protein, carbs, fat in grams). \
+Account for likely cooking fats, sauces, or dressings when visible. Return a short name for the overall meal, \
+the list of items, and the total kcal, protein, carbs, and fat for the whole plate. \
+confidence: high when the foods and portions are clear, medium for typical visual estimates with some uncertainty \
+(hidden oils, depth), low when the photo is unclear or doesn't show food (then explain in notes). \
+Keep notes brief (e.g. key portion or cooking-oil assumptions). Return only the JSON.";
+
+fn label_schema() -> Value {
     let num = json!({ "type": ["number", "null"] });
     let s = json!({ "type": ["string", "null"] });
     json!({
@@ -106,12 +115,47 @@ fn schema() -> Value {
     })
 }
 
+fn plate_schema() -> Value {
+    let num = json!({ "type": ["number", "null"] });
+    let s = json!({ "type": ["string", "null"] });
+    json!({
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "items", "kcal", "protein", "carbs", "fat", "confidence", "notes"],
+        "properties": {
+            "name": s,
+            "items": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name", "grams", "kcal", "protein", "carbs", "fat"],
+                    "properties": {
+                        "name": { "type": "string" },
+                        "grams": num,
+                        "kcal": { "type": "number" },
+                        "protein": num,
+                        "carbs": num,
+                        "fat": num
+                    }
+                }
+            },
+            "kcal": num,
+            "protein": num,
+            "carbs": num,
+            "fat": num,
+            "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+            "notes": s
+        }
+    })
+}
+
 fn agent() -> ureq::Agent {
     ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(90))).http_status_as_error(false).build().into()
 }
 
 /// The JSON object inside a model's text (some wrap it in a code fence).
-fn json_in(text: &str) -> Result<Label, String> {
+fn json_in<T: DeserializeOwned>(text: &str) -> Result<T, String> {
     let start = text.find('{').ok_or("The model didn't return JSON")?;
     let end = text.rfind('}').ok_or("The model didn't return JSON")?;
     serde_json::from_str(&text[start..=end]).map_err(|e| format!("The model's JSON didn't fit: {e}"))
@@ -142,8 +186,7 @@ fn post(url: &str, headers: &[(&str, String)], body: &Value, who: &str) -> Resul
     serde_json::from_str(&text).map_err(|e| format!("{who}: unexpected answer ({e})"))
 }
 
-/// Reads a label photo (JPEG bytes) with the chosen provider.
-pub fn read_label(p: Provider, cfg: &ProviderCfg, jpeg: &[u8]) -> Result<Label, String> {
+fn call_vision<T: DeserializeOwned>(p: Provider, cfg: &ProviderCfg, jpeg: &[u8], prompt: &str, schema_name: &str, schema: Value) -> Result<T, String> {
     use base64::Engine;
     if !cfg.is_set(p) {
         return Err(format!("No key for {}", p.name()));
@@ -156,12 +199,12 @@ pub fn read_label(p: Provider, cfg: &ProviderCfg, jpeg: &[u8]) -> Result<Label, 
             let mut body = json!({
                 "model": model,
                 "max_tokens": 16000,
-                "output_config": { "effort": "medium", "format": { "type": "json_schema", "schema": schema() } },
+                "output_config": { "effort": "medium", "format": { "type": "json_schema", "schema": schema } },
                 "messages": [{
                     "role": "user",
                     "content": [
                         { "type": "image", "source": { "type": "base64", "media_type": "image/jpeg", "data": b64 } },
-                        { "type": "text", "text": PROMPT }
+                        { "type": "text", "text": prompt }
                     ]
                 }]
             });
@@ -189,7 +232,7 @@ pub fn read_label(p: Provider, cfg: &ProviderCfg, jpeg: &[u8]) -> Result<Label, 
             let body = json!({
                 "contents": [{ "parts": [
                     { "inline_data": { "mime_type": "image/jpeg", "data": b64 } },
-                    { "text": format!("{PROMPT}\n\nJSON Schema of the answer:\n{}", schema()) }
+                    { "text": format!("{prompt}\n\nJSON Schema of the answer:\n{schema}") }
                 ]}],
                 "generationConfig": { "responseMimeType": "application/json" }
             });
@@ -212,9 +255,9 @@ pub fn read_label(p: Provider, cfg: &ProviderCfg, jpeg: &[u8]) -> Result<Label, 
             };
             // DeepSeek takes JSON mode but not a schema: the schema goes in the prompt.
             let (prompt, format) = if p == Provider::DeepSeek {
-                (format!("{PROMPT}\n\nJSON Schema of the answer:\n{}", schema()), json!({ "type": "json_object" }))
+                (format!("{prompt}\n\nJSON Schema of the answer:\n{schema}"), json!({ "type": "json_object" }))
             } else {
-                (PROMPT.to_owned(), json!({ "type": "json_schema", "json_schema": { "name": "nutrition_label", "strict": true, "schema": schema() } }))
+                (prompt.to_owned(), json!({ "type": "json_schema", "json_schema": { "name": schema_name, "strict": true, "schema": schema } }))
             };
             let body = json!({
                 "model": model,
@@ -239,8 +282,24 @@ pub fn read_label(p: Provider, cfg: &ProviderCfg, jpeg: &[u8]) -> Result<Label, 
             }
             json_in(text)
         }
-        Provider::Custom => crate::net::scan_label(&cfg.url, &cfg.key, jpeg),
+        Provider::Custom => unreachable!("custom provider handled by caller"),
     }
+}
+
+/// Reads a label photo (JPEG bytes) with the chosen provider.
+pub fn read_label(p: Provider, cfg: &ProviderCfg, jpeg: &[u8]) -> Result<Label, String> {
+    if p == Provider::Custom {
+        return crate::net::scan_label(&cfg.url, &cfg.key, jpeg);
+    }
+    call_vision(p, cfg, jpeg, LABEL_PROMPT, "nutrition_label", label_schema())
+}
+
+/// Estimates a plate/meal photo (JPEG bytes) with the chosen provider.
+pub fn read_plate(p: Provider, cfg: &ProviderCfg, jpeg: &[u8]) -> Result<Plate, String> {
+    if p == Provider::Custom {
+        return crate::net::scan_plate(&cfg.url, &cfg.key, jpeg);
+    }
+    call_vision(p, cfg, jpeg, PLATE_PROMPT, "plate_estimate", plate_schema())
 }
 
 #[cfg(test)]
@@ -249,7 +308,15 @@ mod tests {
 
     #[test]
     fn json_inside_a_fence() {
-        let l = json_in("```json\n{\"name\":\"Oats\",\"kcal\":372,\"servings\":[]}\n```").unwrap();
+        let l: Label = json_in("```json\n{\"name\":\"Oats\",\"kcal\":372,\"servings\":[]}\n```").unwrap();
         assert_eq!(l.kcal, Some(372.0));
+    }
+
+    #[test]
+    fn plate_json_parses() {
+        let p: Plate = json_in(r#"{"name":"Chicken & rice","items":[{"name":"Chicken","grams":150,"kcal":248,"protein":46,"carbs":0,"fat":5}],"kcal":482,"protein":51,"carbs":51,"fat":6,"confidence":"medium","notes":null}"#).unwrap();
+        assert_eq!(p.name.as_deref(), Some("Chicken & rice"));
+        assert_eq!(p.items.len(), 1);
+        assert_eq!(p.kcal, Some(482.0));
     }
 }

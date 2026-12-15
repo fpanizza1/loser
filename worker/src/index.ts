@@ -1,5 +1,5 @@
-// POST /v1/label {image: base64 JPEG, media_type} with "Authorization: Bearer <LOSER_TOKEN>"
-// → the label as JSON (the same shape the app's direct providers return).
+// POST /v1/label or /v1/plate {image: base64 JPEG, media_type} with "Authorization: Bearer <LOSER_TOKEN>"
+// → JSON (the same shape the app's direct providers return).
 import Anthropic from "@anthropic-ai/sdk";
 
 interface Env {
@@ -8,7 +8,7 @@ interface Env {
   MODEL: string;
 }
 
-const PROMPT = `This photo should show the nutrition facts table of a packaged food. Read it and return the values \
+const LABEL_PROMPT = `This photo should show the nutrition facts table of a packaged food. Read it and return the values \
 per 100 g (or per 100 ml for drinks: set per_100 to "ml"). If the table only gives values per serving, convert them to \
 per 100 using the stated serving weight and say so in notes. If energy is only in kJ, convert to kcal (divide by 4.184). \
 Use null for anything the label doesn't show; never guess numbers that aren't printed. List the serving sizes the label \
@@ -16,9 +16,17 @@ states, with their weight in grams. name and brand only if printed on the visibl
 high when the table is sharp and complete, medium when some values were hard to read, low when much is unreadable or \
 this isn't a nutrition table (then explain in notes). Return only the JSON.`;
 
+const PLATE_PROMPT = `This photo should show a plate, bowl, or meal of food. Identify each visible food item, \
+estimate its portion weight in grams, and estimate its calories (kcal) and macros (protein, carbs, fat in grams). \
+Account for likely cooking fats, sauces, or dressings when visible. Return a short name for the overall meal, \
+the list of items, and the total kcal, protein, carbs, and fat for the whole plate. \
+confidence: high when the foods and portions are clear, medium for typical visual estimates with some uncertainty \
+(hidden oils, depth), low when the photo is unclear or doesn't show food (then explain in notes). \
+Keep notes brief (e.g. key portion or cooking-oil assumptions). Return only the JSON.`;
+
 const num = { type: ["number", "null"] };
 const str = { type: ["string", "null"] };
-const SCHEMA = {
+const LABEL_SCHEMA = {
   type: "object",
   additionalProperties: false,
   required: ["name", "brand", "per_100", "kcal", "protein", "carbs", "sugar", "fat", "sat_fat", "fibre", "salt", "servings", "confidence", "notes"],
@@ -35,6 +43,37 @@ const SCHEMA = {
         properties: { label: { type: "string" }, grams: { type: "number" } },
       },
     },
+    confidence: { type: "string", enum: ["high", "medium", "low"] },
+    notes: str,
+  },
+};
+
+const PLATE_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["name", "items", "kcal", "protein", "carbs", "fat", "confidence", "notes"],
+  properties: {
+    name: str,
+    items: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["name", "grams", "kcal", "protein", "carbs", "fat"],
+        properties: {
+          name: { type: "string" },
+          grams: num,
+          kcal: { type: "number" },
+          protein: num,
+          carbs: num,
+          fat: num,
+        },
+      },
+    },
+    kcal: num,
+    protein: num,
+    carbs: num,
+    fat: num,
     confidence: { type: "string", enum: ["high", "medium", "low"] },
     notes: str,
   },
@@ -57,7 +96,10 @@ function sameToken(a: string, b: string): boolean {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (req.method !== "POST" || url.pathname !== "/v1/label") return error(404, "Not found");
+    if (req.method !== "POST" || (url.pathname !== "/v1/label" && url.pathname !== "/v1/plate")) return error(404, "Not found");
+    const isPlate = url.pathname === "/v1/plate";
+    const prompt = isPlate ? PLATE_PROMPT : LABEL_PROMPT;
+    const schema = isPlate ? PLATE_SCHEMA : LABEL_SCHEMA;
     const auth = req.headers.get("authorization") ?? "";
     if (!env.LOSER_TOKEN || !sameToken(auth.replace(/^Bearer\s+/i, ""), env.LOSER_TOKEN)) return error(401, "Bad token");
 
@@ -79,12 +121,12 @@ export default {
         max_tokens: 16000,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
-        output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
+        output_config: { effort: "medium", format: { type: "json_schema", schema } },
         messages: [{
           role: "user",
           content: [
             { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
-            { type: "text", text: PROMPT },
+            { type: "text", text: prompt },
           ],
         }],
       } as any);

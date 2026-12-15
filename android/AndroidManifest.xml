@@ -8,10 +8,17 @@
     <!-- Updates from the app itself (src/update.rs): the system installer still asks to confirm. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
-    <!-- No CAMERA permission: the barcode scanner is Google's, the label photo the camera app's. -->
+    <!-- No CAMERA or storage permission: the barcode scanner is Google's, photos use the system camera/picker. -->
     <queries>
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.provider.action.PICK_IMAGES" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <data android:mimeType="image/*" />
         </intent>
         <package android:name="com.google.android.apps.healthdata" />
     </queries>

@@ -20,6 +20,24 @@ pub static BARCODE: rune::Icon = rune::Icon {
     body: r#"<path d="M2.5 5V3.5A1 1 0 0 1 3.5 2.5H5M11 2.5H12.5A1 1 0 0 1 13.5 3.5V5M13.5 11V12.5A1 1 0 0 1 12.5 13.5H11M5 13.5H3.5A1 1 0 0 1 2.5 12.5V11M5.5 5.5V10.5M7.5 5.5V10.5M9.5 5.5V10.5M11 5.5V10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>"#,
 };
 
+pub static LABEL_ICON: rune::Icon = rune::Icon {
+    name: "loser-label",
+    view: 16.0,
+    body: r#"<rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M5.5 5.2H10.5M5.5 8H10.5M5.5 10.8H8.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/>"#,
+};
+
+pub static PLATE_ICON: rune::Icon = rune::Icon {
+    name: "loser-plate",
+    view: 16.0,
+    body: r#"<path d="M2 12H14M3 12A5 5 0 0 1 13 12M8 7V5.4M6.8 5.4H9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>"#,
+};
+
+pub static PHOTO_ICON: rune::Icon = rune::Icon {
+    name: "loser-photo",
+    view: 16.0,
+    body: r#"<rect x="2" y="2.75" width="12" height="10.5" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="5.75" cy="6.25" r="1.1" fill="currentColor"/><path d="M2.5 11.2L6.2 8L8.8 10.2L10.8 8.5L13.5 11.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>"#,
+};
+
 pub static BACKSPACE: rune::Icon = rune::Icon {
     name: "loser-backspace",
     view: 16.0,
@@ -97,6 +115,7 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
     let page_at = s.stack.iter().rposition(|x| !x.is_sheet());
     let page = match page_at.map(|i| &s.stack[i]) {
         Some(Screen::Product(f)) => pages::product(s, f, &fr),
+        Some(Screen::Plate(f)) => pages::plate(s, f, &fr),
         Some(Screen::Meal(m)) => pages::meal(s, m, &fr),
         Some(Screen::Profile(f, setup)) => pages::profile(s, f, *setup, &fr),
         Some(Screen::Scan(sc)) => pages::scan(s, sc, &fr),
@@ -116,6 +135,7 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
             Screen::Weight(d) => sheets::weight(s, d, &fr),
             Screen::Amount(a) => sheets::amount(s, a, &fr),
             Screen::Actions(id) => sheets::actions(s, id, &fr),
+            Screen::ScanMenu(then) => sheets::scan_menu(s, then, &fr),
             _ => el(),
         };
         let scrim = el().key("scrim").w_full().h_full().fill(p().scrim).transition(Transition::opacity()).on_press(|s: &mut State| s.back());
@@ -360,7 +380,7 @@ fn home(s: &State, k: &Kit, fr: &Frame) -> El {
         }
         None => {
             let kcal = dock_button("btn-kcal", &FOOD, "Food / exercise", false, |s| s.open_kcal(KcalMode::Log));
-            let scan = dock_button("btn-scan", &BARCODE, "Scan", true, |s| s.start_scan(AmountMode::Log));
+            let scan = dock_button("btn-scan", &BARCODE, "Scan", true, |s| s.open_scan_menu(AmountMode::Log));
             let kg = dock_button("btn-kg", &SCALE, "Add weight", false, |s| s.open_weight());
             row().w_full().gap(10.0).child(kcal).child(scan).child(kg)
         }

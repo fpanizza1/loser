@@ -1,8 +1,9 @@
 //! Loser: a calorie and weight tracker. Simple, snappy, no bloat.
 //!
 //! One home screen (calories left, macros, the weight trend, today's entries) and three buttons:
-//! `kcal` (type calories, or search products and meals), `scan` (barcode, your products,
-//! then an AI read of the label) and `kg`. Everything else is a sheet or a page pushed on top.
+//! `kcal` (type calories, or search products and meals), `scan` (barcode, nutrition label camera
+//! or photo upload, or AI plate estimate) and `kg`. Everything else is a sheet or a page pushed on
+//! top.
 
 #[cfg(target_os = "android")]
 mod android;
@@ -235,28 +236,53 @@ impl ProfileForm {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ScanKind {
+    Barcode,
+    Label,
+    Plate,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum ScanStage {
     /// The barcode scanner is open.
     Barcode,
-    /// The scanner was closed without a code: what next.
+    /// Pick what to do next (camera/scanner cancelled, or desktop barcode entry).
     Choose,
-    /// Nobody knows this code: photograph the label.
+    /// Nobody knows this code: photograph or upload the label.
     NotFound,
+    /// No AI provider configured yet.
+    NoAi,
     /// The camera is open.
     Camera,
+    /// The photo picker is open.
+    Picking,
     /// The photo is with the model.
     Reading,
     Failed(String),
 }
 
 pub struct ScanScreen {
+    pub kind: ScanKind,
     pub stage: ScanStage,
     pub barcode: Option<String>,
-    /// Log the product, or add it to the meal being edited.
+    /// Log the product/plate, or add it to the meal being edited.
     pub then: AmountMode,
     /// Desktop (no camera): type a barcode.
     pub typed: TextEdit,
+}
+
+/// The confirm screen for a plate the AI estimated.
+pub struct PlateForm {
+    pub name: TextEdit,
+    pub kcal: TextEdit,
+    pub p: TextEdit,
+    pub c: TextEdit,
+    pub f: TextEdit,
+    pub items: Vec<net::PlateItem>,
+    pub confidence: Option<String>,
+    pub notes: Option<String>,
+    pub then: AmountMode,
 }
 
 pub enum Screen {
@@ -264,8 +290,10 @@ pub enum Screen {
     Weight(String),
     Amount(AmountSheet),
     Product(ProductForm),
+    Plate(PlateForm),
     Meal(MealForm),
     Profile(ProfileForm, bool),
+    ScanMenu(AmountMode),
     Scan(ScanScreen),
     Foods(TextEdit),
     /// What went wrong last time (files/crash.txt), to share.
@@ -277,7 +305,7 @@ pub enum Screen {
 impl Screen {
     /// Sheets slide up over the page; the rest are full pages.
     pub fn is_sheet(&self) -> bool {
-        matches!(self, Screen::Kcal(_) | Screen::Weight(_) | Screen::Amount(_) | Screen::Actions(_))
+        matches!(self, Screen::Kcal(_) | Screen::Weight(_) | Screen::Amount(_) | Screen::Actions(_) | Screen::ScanMenu(_))
     }
 }
 
@@ -374,7 +402,7 @@ impl State {
         self.day = data::today();
         match what {
             "food" => self.open_kcal(KcalMode::Log),
-            "scan" => self.start_scan(AmountMode::Log),
+            "scan" => self.open_scan_menu(AmountMode::Log),
             "weight" => self.open_weight(),
             _ => {}
         }
@@ -1160,14 +1188,44 @@ impl State {
 
     // Scanning.
 
-    pub fn start_scan(&mut self, then: AmountMode) {
-        if let Some(Screen::Kcal(_)) = self.stack.last() {
+    pub fn has_ai(&self) -> bool {
+        let st = &self.store.settings;
+        st.provider.is_some_and(|p| st.providers.get(&p).is_some_and(|c| c.is_set(p)))
+    }
+
+    /// Opens the 3-option scan sheet: barcode, label (camera or photo upload), or plate.
+    pub fn open_scan_menu(&mut self, then: AmountMode) {
+        if matches!(self.stack.last(), Some(Screen::Kcal(_) | Screen::ScanMenu(_))) {
+            self.stack.pop();
+        }
+        self.stack.push(Screen::ScanMenu(then));
+    }
+
+    pub fn start_barcode_scan(&mut self, then: AmountMode) {
+        if matches!(self.stack.last(), Some(Screen::Kcal(_) | Screen::ScanMenu(_))) {
             self.stack.pop();
         }
         let stage = if cfg!(target_os = "android") { ScanStage::Barcode } else { ScanStage::Choose };
-        self.stack.push(Screen::Scan(ScanScreen { stage, barcode: None, then, typed: edit("") }));
+        self.stack.push(Screen::Scan(ScanScreen { kind: ScanKind::Barcode, stage, barcode: None, then, typed: edit("") }));
         #[cfg(target_os = "android")]
         android::scan_barcode();
+    }
+
+    pub fn start_photo_scan(&mut self, kind: ScanKind, then: AmountMode, upload: bool) {
+        if matches!(self.stack.last(), Some(Screen::Kcal(_) | Screen::ScanMenu(_))) {
+            self.stack.pop();
+        }
+        if !self.has_ai() {
+            self.stack.push(Screen::Scan(ScanScreen { kind, stage: ScanStage::NoAi, barcode: None, then, typed: edit("") }));
+            return;
+        }
+        let stage = if upload { ScanStage::Picking } else { ScanStage::Camera };
+        self.stack.push(Screen::Scan(ScanScreen { kind, stage, barcode: None, then, typed: edit("") }));
+        if upload {
+            self.pick_photo();
+        } else {
+            self.take_photo();
+        }
     }
 
     pub fn scan(&mut self) -> Option<&mut ScanScreen> {
@@ -1179,6 +1237,7 @@ impl State {
 
     pub fn rescan_barcode(&mut self) {
         if let Some(sc) = self.scan() {
+            sc.kind = ScanKind::Barcode;
             sc.stage = ScanStage::Barcode;
             #[cfg(target_os = "android")]
             android::scan_barcode();
@@ -1191,12 +1250,30 @@ impl State {
 
     pub fn take_photo(&mut self) {
         if let Some(sc) = self.scan() {
+            if sc.kind == ScanKind::Barcode {
+                sc.kind = ScanKind::Label;
+            }
             sc.stage = ScanStage::Camera;
             #[cfg(target_os = "android")]
             android::take_photo();
             #[cfg(not(target_os = "android"))]
             {
                 sc.stage = ScanStage::Failed("The camera is only on the phone".into());
+            }
+        }
+    }
+
+    pub fn pick_photo(&mut self) {
+        if let Some(sc) = self.scan() {
+            if sc.kind == ScanKind::Barcode {
+                sc.kind = ScanKind::Label;
+            }
+            sc.stage = ScanStage::Picking;
+            #[cfg(target_os = "android")]
+            android::pick_photo();
+            #[cfg(not(target_os = "android"))]
+            {
+                sc.stage = ScanStage::Failed("Photo upload is only on the phone".into());
             }
         }
     }
@@ -1223,45 +1300,70 @@ impl State {
 
     pub fn got_photo(&mut self, path: String) {
         let Some(sc) = self.scan() else { return };
+        let kind = sc.kind;
         sc.stage = ScanStage::Reading;
         let st = &self.store.settings;
         let provider = st.provider.filter(|p| st.providers.get(p).is_some_and(|c| c.is_set(*p)));
         let Some(provider) = provider else {
             let _ = std::fs::remove_file(&path);
             if let Some(sc) = self.scan() {
-                sc.stage = ScanStage::Failed("No AI provider set".into());
+                sc.stage = ScanStage::NoAi;
             }
             return;
         };
         let cfg = st.providers.get(&provider).cloned().unwrap_or_default();
-        spawn(
-            move || {
-                let bytes = std::fs::read(&path).map_err(|e| format!("Couldn't read the photo: {e}"))?;
-                let _ = std::fs::remove_file(&path);
-                ai::read_label(provider, &cfg, &bytes)
-            },
-            |s, res, _| {
-                let Some(sc) = s.scan() else { return };
-                if sc.stage != ScanStage::Reading {
-                    return;
-                }
-                match res {
-                    Ok(label) => {
-                        let (barcode, then) = (sc.barcode.clone(), sc.then.clone());
-                        s.stack.pop();
-                        s.stack.push(Screen::Product(label_form(label, barcode, then)));
+        if kind == ScanKind::Plate {
+            spawn(
+                move || {
+                    let bytes = std::fs::read(&path).map_err(|e| format!("Couldn't read the photo: {e}"))?;
+                    let _ = std::fs::remove_file(&path);
+                    ai::read_plate(provider, &cfg, &bytes)
+                },
+                |s, res, _| {
+                    let Some(sc) = s.scan() else { return };
+                    if sc.stage != ScanStage::Reading {
+                        return;
                     }
-                    Err(e) => sc.stage = ScanStage::Failed(e),
-                }
-            },
-        );
+                    match res {
+                        Ok(plate) => {
+                            let then = sc.then.clone();
+                            s.stack.pop();
+                            s.stack.push(Screen::Plate(plate_form(plate, then)));
+                        }
+                        Err(e) => sc.stage = ScanStage::Failed(e),
+                    }
+                },
+            );
+        } else {
+            spawn(
+                move || {
+                    let bytes = std::fs::read(&path).map_err(|e| format!("Couldn't read the photo: {e}"))?;
+                    let _ = std::fs::remove_file(&path);
+                    ai::read_label(provider, &cfg, &bytes)
+                },
+                |s, res, _| {
+                    let Some(sc) = s.scan() else { return };
+                    if sc.stage != ScanStage::Reading {
+                        return;
+                    }
+                    match res {
+                        Ok(label) => {
+                            let (barcode, then) = (sc.barcode.clone(), sc.then.clone());
+                            s.stack.pop();
+                            s.stack.push(Screen::Product(label_form(label, barcode, then)));
+                        }
+                        Err(e) => sc.stage = ScanStage::Failed(e),
+                    }
+                },
+            );
+        }
     }
 
     pub fn scan_cancelled(&mut self, msg: String) {
         let Some(sc) = self.scan() else { return };
         sc.stage = if msg.is_empty() {
             match sc.stage {
-                ScanStage::Camera if sc.barcode.is_some() => ScanStage::NotFound,
+                ScanStage::Camera | ScanStage::Picking if sc.barcode.is_some() => ScanStage::NotFound,
                 _ => ScanStage::Choose,
             }
         } else {
@@ -1275,6 +1377,70 @@ impl State {
         let (barcode, then) = (sc.barcode.clone(), sc.then.clone());
         self.stack.pop();
         self.stack.push(Screen::Product(product_form(None, "", barcode, Some(then))));
+    }
+
+    // Plate confirm form.
+
+    pub fn plate_form_mut(&mut self) -> Option<&mut PlateForm> {
+        match self.stack.last_mut() {
+            Some(Screen::Plate(p)) => Some(p),
+            _ => None,
+        }
+    }
+
+    pub fn remove_plate_item(&mut self, i: usize) {
+        let Some(f) = self.plate_form_mut() else { return };
+        if i >= f.items.len() {
+            return;
+        }
+        f.items.remove(i);
+        if f.items.is_empty() {
+            f.kcal = edit("");
+            f.p = edit("");
+            f.c = edit("");
+            f.f = edit("");
+        } else {
+            let kcal: f64 = f.items.iter().map(|x| x.kcal).sum();
+            let sum_opt = |get: fn(&net::PlateItem) -> Option<f64>| f.items.iter().filter_map(get).reduce(|a, b| a + b);
+            let fmt = |v: Option<f64>| edit(opt_dec(v.map(|x| (x * 10.0).round() / 10.0)));
+            f.kcal = edit(theme::whole(kcal));
+            f.p = fmt(sum_opt(|x| x.protein));
+            f.c = fmt(sum_opt(|x| x.carbs));
+            f.f = fmt(sum_opt(|x| x.fat));
+        }
+    }
+
+    pub fn check_plate(f: &PlateForm) -> Result<f64, String> {
+        match parse(&f.kcal) {
+            Some(k) if k > 0.0 => Ok(k),
+            _ => Err("Calories required".into()),
+        }
+    }
+
+    pub fn submit_plate(&mut self, tx: &mut Tx) {
+        let Some(Screen::Plate(form)) = self.stack.last() else { return };
+        let kcal = match State::check_plate(form) {
+            Ok(k) => k,
+            Err(e) => return self.show_toast(e),
+        };
+        let n = Nutr { kcal, p: parse(&form.p), c: parse(&form.c), f: parse(&form.f) }.rounded();
+        let label = {
+            let t = form.name.text.trim();
+            if t.is_empty() { "Plate".to_owned() } else { t.to_owned() }
+        };
+        let then = form.then.clone();
+        self.stack.pop();
+        match then {
+            AmountMode::Pick => {
+                if let Some(Screen::Meal(m)) = self.stack.last_mut() {
+                    m.items.push(Item::Manual { manual: label, n });
+                }
+            }
+            _ => {
+                self.store.append(Event::new(self.entry_time(), Kind::Quick { label, n }));
+                self.logged(tx);
+            }
+        }
     }
 
     // Profile and settings.
@@ -1493,6 +1659,33 @@ fn label_form(l: net::Label, barcode: Option<String>, then: AmountMode) -> Produ
     f.confidence = l.confidence;
     f.notes = l.notes.filter(|n| !n.trim().is_empty());
     f
+}
+
+/// The confirm screen for a plate the model estimated.
+fn plate_form(p: net::Plate, then: AmountMode) -> PlateForm {
+    let sum_kcal = (!p.items.is_empty()).then(|| p.items.iter().map(|i| i.kcal).sum::<f64>());
+    let sum_opt = |get: fn(&net::PlateItem) -> Option<f64>| p.items.iter().filter_map(get).reduce(|a, b| a + b);
+    let kcal = p.kcal.or(sum_kcal);
+    let protein = p.protein.or_else(|| sum_opt(|i| i.protein));
+    let carbs = p.carbs.or_else(|| sum_opt(|i| i.carbs));
+    let fat = p.fat.or_else(|| sum_opt(|i| i.fat));
+    let name = p
+        .name
+        .filter(|n| !n.trim().is_empty())
+        .or_else(|| (p.items.len() == 1).then(|| p.items[0].name.clone()))
+        .unwrap_or_default();
+    let d = |v: Option<f64>| edit(opt_dec(v.map(|x| (x * 10.0).round() / 10.0)));
+    PlateForm {
+        name: edit(name),
+        kcal: edit(kcal.map(theme::whole).unwrap_or_default()),
+        p: d(protein),
+        c: d(carbs),
+        f: d(fat),
+        items: p.items,
+        confidence: p.confidence,
+        notes: p.notes.filter(|n| !n.trim().is_empty()),
+        then,
+    }
 }
 
 /// Back (Escape on desktop) closes the top sheet or page; on the home screen it leaves selection
