@@ -8,6 +8,7 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 
+use crate::data::Serving;
 use crate::net::{Label, Plate};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -77,7 +78,12 @@ const LABEL_PROMPT: &str = "This photo should show the nutrition facts table of 
 per 100 g (or per 100 ml for drinks: set per_100 to \"ml\"). If the table only gives values per serving, convert them to \
 per 100 using the stated serving weight and say so in notes. If energy is only in kJ, convert to kcal (divide by 4.184). \
 Use null for anything the label doesn't show; never guess numbers that aren't printed. List the serving sizes the label \
-states, with their weight in grams. name and brand only if printed on the visible part of the package. confidence: \
+states, with their weight in grams (or ml for drinks). If a serving is expressed as multiple countable items — for example \
+\"20 g (4 units)\", \"30 g (3 cookies)\", \"40 g (2 slices)\", or \"Porción: 25 g (5 galletitas)\" — ALWAYS include a \
+single-item entry first by dividing the serving weight by the count (e.g. {\"label\": \"1 unit\", \"grams\": 5}, \
+{\"label\": \"1 cookie\", \"grams\": 10}, {\"label\": \"1 slice\", \"grams\": 20}), followed by the stated serving \
+(e.g. {\"label\": \"1 portion (4 units)\", \"grams\": 20}). If the package also prints a whole-pack or single-container \
+weight, you may include that too. name and brand only if printed on the visible part of the package. confidence: \
 high when the table is sharp and complete, medium when some values were hard to read, low when much is unreadable or \
 this isn't a nutrition table (then explain in notes). Return only the JSON.";
 
@@ -302,6 +308,102 @@ pub fn read_plate(p: Provider, cfg: &ProviderCfg, jpeg: &[u8]) -> Result<Plate, 
     call_vision(p, cfg, jpeg, PLATE_PROMPT, "plate_estimate", plate_schema())
 }
 
+/// Ensures multi-unit servings (e.g. `"1 portion (4 units)"` = 20 g, `"3 cookies"` = 30 g) also
+/// have a single-unit entry (`"1 unit"` = 5 g, `"1 cookie"` = 10 g) placed first, without
+/// duplicating one the model already included.
+pub fn expand_servings(servings: Vec<Serving>) -> Vec<Serving> {
+    let valid: Vec<Serving> = servings.into_iter().filter(|sv| sv.grams > 0.0).collect();
+    let mut derived = Vec::new();
+    for sv in &valid {
+        if let Some((count, noun)) = multi_unit_in(&sv.label) {
+            let per = (sv.grams / count as f64 * 10.0).round() / 10.0;
+            if per < 0.5 {
+                continue;
+            }
+            let already = valid.iter().chain(derived.iter()).any(|e: &Serving| (e.grams - per).abs() < 0.25);
+            if !already {
+                derived.push(Serving { label: format!("1 {}", singularize(&noun)), grams: per });
+            }
+        }
+    }
+    derived.extend(valid);
+    derived
+}
+
+fn multi_unit_in(label: &str) -> Option<(u32, String)> {
+    // Prefer a parenthesized count like "1 portion (4 units)" or "20 g (4 unidades)".
+    if let (Some(open), Some(close)) = (label.find('('), label.rfind(')')) {
+        if close > open + 1 {
+            if let Some(found) = parse_count_noun(&label[open + 1..close]) {
+                return Some(found);
+            }
+        }
+    }
+    parse_count_noun(label)
+}
+
+fn parse_count_noun(s: &str) -> Option<(u32, String)> {
+    let mut s = s.trim().trim_start_matches('~').trim();
+    for prefix in ["approx.", "approx", "aprox.", "aprox", "about", "unos", "unas"] {
+        let lower = s.to_lowercase();
+        if let Some(rest) = lower.strip_prefix(prefix) {
+            if rest.starts_with(char::is_whitespace) {
+                s = s[prefix.len()..].trim();
+                break;
+            }
+        }
+    }
+    let mut parts = s.split_whitespace();
+    let n: u32 = parts.next()?.parse().ok()?;
+    if !(2..=100).contains(&n) {
+        return None;
+    }
+    let raw_noun = parts.next()?.trim_matches(|c: char| !c.is_alphabetic());
+    if raw_noun.is_empty() {
+        return None;
+    }
+    let lower = raw_noun.to_lowercase();
+    // Skip mass, volume and energy units.
+    if matches!(
+        lower.as_str(),
+        "g" | "gr" | "grs" | "gram" | "grams" | "gramo" | "gramos" | "kg" | "mg" | "ml" | "cc" | "cl" | "dl" | "l" | "oz" | "fl" | "lb" | "lbs" | "kcal" | "cal" | "kj"
+    ) {
+        return None;
+    }
+    Some((n, lower))
+}
+
+fn singularize(word: &str) -> String {
+    match word {
+        "uds" | "ud" | "unid" | "unids" | "u" => return "unit".into(),
+        "unidades" => return "unidad".into(),
+        "cookies" => return "cookie".into(),
+        "brownies" => return "brownie".into(),
+        "pieces" => return "piece".into(),
+        "slices" => return "slice".into(),
+        "porciones" => return "porción".into(),
+        "alfajores" => return "alfajor".into(),
+        "sandwiches" => return "sandwich".into(),
+        _ => {}
+    }
+    if let Some(stem) = word.strip_suffix("ies") {
+        if stem.len() >= 2 {
+            return format!("{stem}y");
+        }
+    }
+    if let Some(stem) = word.strip_suffix("es") {
+        if stem.ends_with("ch") || stem.ends_with("sh") || stem.ends_with('x') || stem.ends_with('z') || stem.ends_with("ad") || stem.ends_with("on") || stem.ends_with("or") {
+            return stem.to_owned();
+        }
+    }
+    if let Some(stem) = word.strip_suffix('s') {
+        if stem.len() >= 2 {
+            return stem.to_owned();
+        }
+    }
+    word.to_owned()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -318,5 +420,30 @@ mod tests {
         assert_eq!(p.name.as_deref(), Some("Chicken & rice"));
         assert_eq!(p.items.len(), 1);
         assert_eq!(p.kcal, Some(482.0));
+    }
+
+    #[test]
+    fn expands_multi_unit_servings() {
+        let out = expand_servings(vec![Serving { label: "1 portion (4 units)".into(), grams: 20.0 }]);
+        assert_eq!(out.len(), 2);
+        assert_eq!(out[0], Serving { label: "1 unit".into(), grams: 5.0 });
+        assert_eq!(out[1], Serving { label: "1 portion (4 units)".into(), grams: 20.0 });
+
+        let es = expand_servings(vec![Serving { label: "Porción (5 galletitas)".into(), grams: 25.0 }]);
+        assert_eq!(es[0], Serving { label: "1 galletita".into(), grams: 5.0 });
+
+        let cookies = expand_servings(vec![Serving { label: "3 cookies".into(), grams: 30.0 }]);
+        assert_eq!(cookies[0], Serving { label: "1 cookie".into(), grams: 10.0 });
+
+        // Does not duplicate when the model already provided the single unit.
+        let already = expand_servings(vec![
+            Serving { label: "1 unit".into(), grams: 5.0 },
+            Serving { label: "1 portion (4 units)".into(), grams: 20.0 },
+        ]);
+        assert_eq!(already.len(), 2);
+
+        // Ignores plain gram/ml labels.
+        let mass = expand_servings(vec![Serving { label: "100 g".into(), grams: 100.0 }]);
+        assert_eq!(mass.len(), 1);
     }
 }

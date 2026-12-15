@@ -35,7 +35,7 @@ fn labelled(label: &str, edit: &TextEdit, key: &str, hint: &str, mode: InputMode
     col().w_full().gap(6.0).child(text(label.to_owned()).font(SMALL).color(pal.muted)).child(input(edit, key, hint, mode, lens))
 }
 
-fn input(edit: &TextEdit, key: &str, hint: &str, mode: InputMode, lens: Lens) -> El {
+fn input(edit: &TextEdit, key: &str, hint: &str, mode: InputMode, lens: impl Fn(&mut State) -> Option<&mut TextEdit> + 'static) -> El {
     let pal = p();
     text_input(edit, BODY)
         .key(key.to_owned())
@@ -130,6 +130,40 @@ pub fn product(s: &State, f: &ProductForm, fr: &Frame) -> El {
         }
         _ => {}
     }
+    body = body.child(caps("Portion / serving units"));
+    for (i, (sv_label, sv_g)) in f.servings.iter().enumerate() {
+        let mut r = row()
+            .key(format!("p-sv-row-{i}"))
+            .w_full()
+            .gap(8.0)
+            .center_y()
+            .child(input(sv_label, &format!("p-sv-label-{i}"), "1 bar, 1 tbsp…", InputMode::Text, move |s| s.product_form().and_then(|f| f.servings.get_mut(i)).map(|x| &mut x.0)).grow(2.0))
+            .child(input(sv_g, &format!("p-sv-g-{i}"), unit, InputMode::Decimal, move |s| s.product_form().and_then(|f| f.servings.get_mut(i)).map(|x| &mut x.1)).grow(1.0));
+        if f.servings.len() > 1 {
+            r = r.child(
+                row()
+                    .key(format!("p-sv-x-{i}"))
+                    .size(36.0, 44.0)
+                    .center()
+                    .role("button")
+                    .label("Remove unit")
+                    .child(rune::icon(&rune_kit::glyphs::CLOSE, 14.0).color(pal.muted))
+                    .on_press(move |s: &mut State| {
+                        if let Some(f) = s.product_form() {
+                            if i < f.servings.len() && f.servings.len() > 1 {
+                                f.servings.remove(i);
+                            }
+                        }
+                    }),
+            );
+        }
+        body = body.child(r);
+    }
+    body = body.child(link("p-sv-add", "＋ Add unit").on_press(|s: &mut State| {
+        if let Some(f) = s.product_form() {
+            f.servings.push((crate::edit(""), crate::edit("")));
+        }
+    }));
     if f.more {
         body = body
             .child(row().w_full().gap(10.0).child(labelled("Sugar g", &f.sugar, "p-sugar", "", InputMode::Decimal, |s| s.product_form().map(|f| &mut f.sugar)).grow(1.0)).child(
@@ -137,27 +171,31 @@ pub fn product(s: &State, f: &ProductForm, fr: &Frame) -> El {
             ))
             .child(row().w_full().gap(10.0).child(labelled("Fibre g", &f.fibre, "p-fibre", "", InputMode::Decimal, |s| s.product_form().map(|f| &mut f.fibre)).grow(1.0)).child(
                 labelled("Salt g", &f.salt, "p-salt", "", InputMode::Decimal, |s| s.product_form().map(|f| &mut f.salt)).grow(1.0),
-            ))
-            .child(caps("Serving size"))
-            .child(row().w_full().gap(10.0).child(input(&f.serving_label, "p-sv-label", "1 bar", InputMode::Text, |s| s.product_form().map(|f| &mut f.serving_label)).grow(2.0)).child(
-                input(&f.serving_g, "p-sv-g", unit, InputMode::Decimal, |s| s.product_form().map(|f| &mut f.serving_g)).grow(1.0),
             ));
     } else {
-        body = body.child(link("p-more", "＋ Sugar, fibre, salt, serving size").on_press(|s: &mut State| {
+        body = body.child(link("p-more", "＋ Sugar, fibre, salt").on_press(|s: &mut State| {
             if let Some(f) = s.product_form() {
                 f.more = true;
             }
         }));
     }
     let ready = State::check_product(f).is_ok();
-    let label = match f.then {
-        Some(AmountMode::Pick) => "Save and add",
-        Some(_) => "Save and log",
-        None => "Save",
-    };
+    let opacity = if ready { 1.0 } else { 0.4 };
     let _ = s;
-    let save = button(label, true).key("p-save").opacity(if ready { 1.0 } else { 0.4 }).on_press(|s: &mut State| s.save_product());
-    shell(fr, header(title, action), body, Some(save))
+    let footer = if let Some(mode) = &f.then {
+        let label = match mode {
+            AmountMode::Pick => "Save and add",
+            _ => "Save and log",
+        };
+        row()
+            .w_full()
+            .gap(10.0)
+            .child(button("Save", false).key("p-save-only").grow(1.0).opacity(opacity).on_press(|s: &mut State| s.save_product(false)))
+            .child(button(label, true).key("p-save").grow(1.4).opacity(opacity).on_press(|s: &mut State| s.save_product(true)))
+    } else {
+        button("Save", true).key("p-save").opacity(opacity).on_press(|s: &mut State| s.save_product(false))
+    };
+    shell(fr, header(title, action), body, Some(footer))
 }
 
 // The plate estimate confirm screen.

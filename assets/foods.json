@@ -8,7 +8,7 @@
   "ml": false,
   "kcal": 90,
   "p": 1.1,
-  "c": 23.0,
+  "c": 23,
   "f": 0.3,
   "servings": [
    {
@@ -26,9 +26,9 @@
   ],
   "ml": false,
   "kcal": 52,
-  "p": 0.0,
-  "c": 14.0,
-  "f": 0.0,
+  "p": 0,
+  "c": 14,
+  "f": 0,
   "servings": [
    {
     "label": "1 medium",
@@ -85,7 +85,7 @@
   "kcal": 55,
   "p": 0.3,
   "c": 13.9,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 medium",
@@ -161,9 +161,9 @@
   ],
   "ml": false,
   "kcal": 33,
-  "p": 0.0,
+  "p": 0,
   "c": 7.1,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 slice",
@@ -202,7 +202,7 @@
   "kcal": 54,
   "p": 0.3,
   "c": 12.9,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 slice",
@@ -221,7 +221,7 @@
   "kcal": 66,
   "p": 0.3,
   "c": 14.9,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 mango",
@@ -277,13 +277,17 @@
   ],
   "ml": false,
   "kcal": 160,
-  "p": 2.0,
+  "p": 2,
   "c": 8.5,
   "f": 14.7,
   "servings": [
    {
     "label": "½ avocado",
     "grams": 100
+   },
+   {
+    "label": "1 avocado",
+    "grams": 200
    }
   ],
   "source": "generic"
@@ -316,7 +320,7 @@
   "ml": false,
   "kcal": 54,
   "p": 0.7,
-  "c": 11.0,
+  "c": 11,
   "f": 0.4,
   "servings": [
    {
@@ -335,7 +339,7 @@
   "ml": false,
   "kcal": 63,
   "p": 1.1,
-  "c": 16.0,
+  "c": 16,
   "f": 0.2,
   "servings": [
    {
@@ -353,13 +357,17 @@
   ],
   "ml": false,
   "kcal": 39,
-  "p": 0.0,
+  "p": 0,
   "c": 9.7,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "½ grapefruit",
     "grams": 120
+   },
+   {
+    "label": "1 grapefruit",
+    "grams": 240
    }
   ],
   "source": "generic"
@@ -394,7 +402,7 @@
   "kcal": 300,
   "p": 2.5,
   "c": 77.5,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 tbsp",
@@ -412,7 +420,7 @@
   ],
   "ml": false,
   "kcal": 77,
-  "p": 2.0,
+  "p": 2,
   "c": 17.5,
   "f": 0.1,
   "servings": [
@@ -434,7 +442,7 @@
   "kcal": 86,
   "p": 1.5,
   "c": 20.1,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 medium",
@@ -528,7 +536,7 @@
   "ml": false,
   "kcal": 149,
   "p": 6.4,
-  "c": 33.0,
+  "c": 33,
   "f": 0.5,
   "servings": [
    {
@@ -549,7 +557,7 @@
   "kcal": 29,
   "p": 1.2,
   "c": 5.9,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 medium",
@@ -588,7 +596,7 @@
   "kcal": 18,
   "p": 1.2,
   "c": 3.5,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 medium",
@@ -608,7 +616,7 @@
   "kcal": 53,
   "p": 1.2,
   "c": 11.8,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 cup",
@@ -627,7 +635,7 @@
   "kcal": 29,
   "p": 2.9,
   "c": 4.7,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 cup",
@@ -646,7 +654,7 @@
   "kcal": 28,
   "p": 2.4,
   "c": 4.7,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 cup",
@@ -684,7 +692,7 @@
   "kcal": 11,
   "p": 0.8,
   "c": 1.1,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 cup",
@@ -743,7 +751,7 @@
   "kcal": 81,
   "p": 5.4,
   "c": 14.1,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 cup",
@@ -761,9 +769,9 @@
   ],
   "ml": false,
   "kcal": 29,
-  "p": 2.0,
+  "p": 2,
   "c": 7.1,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 cup",
@@ -780,7 +788,7 @@
   ],
   "ml": false,
   "kcal": 25,
-  "p": 1.0,
+  "p": 1,
   "c": 5.9,
   "f": 0.2,
   "servings": [
@@ -802,7 +810,7 @@
   "kcal": 22,
   "p": 2.4,
   "c": 2.7,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 cup",
@@ -840,7 +848,7 @@
   "kcal": 16,
   "p": 0.8,
   "c": 3.5,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 stalk",
@@ -914,7 +922,7 @@
   ],
   "ml": false,
   "kcal": 106,
-  "p": 21.0,
+  "p": 21,
   "c": 0.5,
   "f": 1.8,
   "servings": [
@@ -933,7 +941,7 @@
   ],
   "ml": false,
   "kcal": 165,
-  "p": 31.0,
+  "p": 31,
   "c": 0,
   "f": 3.6,
   "servings": [
@@ -974,7 +982,16 @@
   "p": 27.3,
   "c": 0,
   "f": 13.6,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 150
+   },
+   {
+    "label": "1 quarter",
+    "grams": 180
+   }
+  ],
   "source": "generic"
  },
  {
@@ -987,8 +1004,17 @@
   "kcal": 254,
   "p": 17.2,
   "c": 0,
-  "f": 20.0,
-  "servings": [],
+  "f": 20,
+  "servings": [
+   {
+    "label": "1 patty",
+    "grams": 120
+   },
+   {
+    "label": "1 portion",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -999,10 +1025,19 @@
   ],
   "ml": false,
   "kcal": 176,
-  "p": 20.0,
+  "p": 20,
   "c": 0,
-  "f": 10.0,
-  "servings": [],
+  "f": 10,
+  "servings": [
+   {
+    "label": "1 patty",
+    "grams": 120
+   },
+   {
+    "label": "1 portion",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1017,7 +1052,7 @@
   "kcal": 135,
   "p": 21.5,
   "c": 0,
-  "f": 5.0,
+  "f": 5,
   "servings": [
    {
     "label": "1 steak",
@@ -1035,10 +1070,15 @@
   ],
   "ml": false,
   "kcal": 390,
-  "p": 22.0,
+  "p": 22,
   "c": 0,
-  "f": 33.0,
-  "servings": [],
+  "f": 33,
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1053,7 +1093,12 @@
   "p": 19.6,
   "c": 0.8,
   "f": 4.4,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 chop",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1064,9 +1109,9 @@
   ],
   "ml": false,
   "kcal": 109,
-  "p": 18.0,
+  "p": 18,
   "c": 1.5,
-  "f": 3.0,
+  "f": 3,
   "servings": [
    {
     "label": "1 slice",
@@ -1084,8 +1129,8 @@
   "ml": false,
   "kcal": 140,
   "p": 12.4,
-  "c": 0.0,
-  "f": 10.0,
+  "c": 0,
+  "f": 10,
   "servings": [
    {
     "label": "1 egg",
@@ -1104,7 +1149,7 @@
   "kcal": 54,
   "p": 10.9,
   "c": 0.3,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 white",
@@ -1122,7 +1167,7 @@
   "ml": false,
   "kcal": 102,
   "p": 23.2,
-  "c": 0.0,
+  "c": 0,
   "f": 0.8,
   "servings": [
    {
@@ -1140,7 +1185,7 @@
   ],
   "ml": false,
   "kcal": 198,
-  "p": 29.0,
+  "p": 29,
   "c": 0,
   "f": 8.2,
   "servings": [
@@ -1161,7 +1206,7 @@
   "kcal": 204,
   "p": 20.5,
   "c": 0.5,
-  "f": 13.0,
+  "f": 13,
   "servings": [
    {
     "label": "1 fillet",
@@ -1178,7 +1223,7 @@
   ],
   "ml": false,
   "kcal": 75,
-  "p": 17.0,
+  "p": 17,
   "c": 0,
   "f": 0.8,
   "servings": [
@@ -1197,8 +1242,8 @@
   ],
   "ml": false,
   "kcal": 213,
-  "p": 20.0,
-  "c": 0.0,
+  "p": 20,
+  "c": 0,
   "f": 13.6,
   "servings": [
    {
@@ -1218,9 +1263,18 @@
   "ml": false,
   "kcal": 85,
   "p": 17.8,
-  "c": 0.0,
+  "c": 0,
   "f": 0.7,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 100
+   },
+   {
+    "label": "1 shrimp",
+    "grams": 12
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1234,7 +1288,16 @@
   "p": 15.8,
   "c": 2.8,
   "f": 8.7,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 100
+   },
+   {
+    "label": "½ block",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1246,12 +1309,16 @@
   "ml": true,
   "kcal": 60,
   "p": 3.3,
-  "c": 5.0,
+  "c": 5,
   "f": 3.2,
   "servings": [
    {
     "label": "1 glass",
     "grams": 250
+   },
+   {
+    "label": "1 splash",
+    "grams": 30
    }
   ],
   "source": "generic"
@@ -1265,12 +1332,16 @@
   "ml": true,
   "kcal": 35,
   "p": 3.4,
-  "c": 5.0,
+  "c": 5,
   "f": 0.1,
   "servings": [
    {
     "label": "1 glass",
     "grams": 250
+   },
+   {
+    "label": "1 splash",
+    "grams": 30
    }
   ],
   "source": "generic"
@@ -1290,6 +1361,10 @@
    {
     "label": "1 cup",
     "grams": 200
+   },
+   {
+    "label": "1 tbsp",
+    "grams": 15
    }
   ],
   "source": "generic"
@@ -1302,13 +1377,17 @@
   ],
   "ml": false,
   "kcal": 97,
-  "p": 9.0,
+  "p": 9,
   "c": 3.9,
-  "f": 5.0,
+  "f": 5,
   "servings": [
    {
     "label": "1 cup",
     "grams": 170
+   },
+   {
+    "label": "1 tbsp",
+    "grams": 15
    }
   ],
   "source": "generic"
@@ -1328,6 +1407,10 @@
    {
     "label": "1 cup",
     "grams": 170
+   },
+   {
+    "label": "1 tbsp",
+    "grams": 15
    }
   ],
   "source": "generic"
@@ -1361,7 +1444,7 @@
   ],
   "ml": false,
   "kcal": 354,
-  "p": 24.0,
+  "p": 24,
   "c": 0.1,
   "f": 28.6,
   "servings": [
@@ -1400,13 +1483,17 @@
   ],
   "ml": false,
   "kcal": 321,
-  "p": 7.0,
+  "p": 7,
   "c": 6.7,
-  "f": 30.0,
+  "f": 30,
   "servings": [
    {
     "label": "1 tbsp",
     "grams": 15
+   },
+   {
+    "label": "1 tsp",
+    "grams": 5
    }
   ],
   "source": "generic"
@@ -1420,9 +1507,18 @@
   "ml": false,
   "kcal": 174,
   "p": 11.3,
-  "c": 3.0,
-  "f": 13.0,
-  "servings": [],
+  "c": 3,
+  "f": 13,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   },
+   {
+    "label": "½ cup",
+    "grams": 125
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1435,8 +1531,17 @@
   "kcal": 92,
   "p": 11.2,
   "c": 4.4,
-  "f": 4.0,
-  "servings": [],
+  "f": 4,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   },
+   {
+    "label": "½ cup",
+    "grams": 110
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1448,13 +1553,17 @@
   ],
   "ml": false,
   "kcal": 714,
-  "p": 0.0,
-  "c": 0.0,
+  "p": 0,
+  "c": 0,
   "f": 78.6,
   "servings": [
    {
     "label": "1 tsp",
     "grams": 5
+   },
+   {
+    "label": "1 tbsp",
+    "grams": 14
    }
   ],
   "source": "generic"
@@ -1470,7 +1579,7 @@
   "kcal": 340,
   "p": 2.8,
   "c": 2.7,
-  "f": 36.0,
+  "f": 36,
   "servings": [
    {
     "label": "1 tbsp",
@@ -1508,9 +1617,18 @@
   "ml": false,
   "kcal": 352,
   "p": 24.6,
-  "c": 63.0,
+  "c": 63,
   "f": 1.1,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 70
+   },
+   {
+    "label": "1 cup",
+    "grams": 190
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1521,8 +1639,8 @@
   ],
   "ml": false,
   "kcal": 116,
-  "p": 9.0,
-  "c": 20.0,
+  "p": 9,
+  "c": 20,
   "f": 0.4,
   "servings": [
    {
@@ -1541,9 +1659,18 @@
   "ml": false,
   "kcal": 378,
   "p": 20.5,
-  "c": 63.0,
-  "f": 6.0,
-  "servings": [],
+  "c": 63,
+  "f": 6,
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 70
+   },
+   {
+    "label": "1 cup",
+    "grams": 200
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1595,8 +1722,17 @@
   "kcal": 350,
   "p": 6.7,
   "c": 77.8,
-  "f": 0.0,
-  "servings": [],
+  "f": 0,
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 75
+   },
+   {
+    "label": "1 cup",
+    "grams": 185
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1628,7 +1764,7 @@
   "kcal": 123,
   "p": 2.7,
   "c": 25.6,
-  "f": 1.0,
+  "f": 1,
   "servings": [
    {
     "label": "1 cup",
@@ -1646,8 +1782,8 @@
   ],
   "ml": false,
   "kcal": 351,
-  "p": 12.0,
-  "c": 71.0,
+  "p": 12,
+  "c": 71,
   "f": 1.5,
   "servings": [
    {
@@ -1666,7 +1802,7 @@
   "ml": false,
   "kcal": 158,
   "p": 5.8,
-  "c": 31.0,
+  "c": 31,
   "f": 0.9,
   "servings": [
    {
@@ -1686,11 +1822,19 @@
   "kcal": 375,
   "p": 12.5,
   "c": 66.2,
-  "f": 7.0,
+  "f": 7,
   "servings": [
    {
     "label": "½ cup",
     "grams": 40
+   },
+   {
+    "label": "1 tbsp",
+    "grams": 10
+   },
+   {
+    "label": "1 cup",
+    "grams": 80
    }
   ],
   "source": "generic"
@@ -1706,7 +1850,7 @@
   "ml": false,
   "kcal": 253,
   "p": 8.8,
-  "c": 49.0,
+  "c": 49,
   "f": 2.6,
   "servings": [
    {
@@ -1725,7 +1869,7 @@
   "ml": false,
   "kcal": 252,
   "p": 12.4,
-  "c": 43.0,
+  "c": 43,
   "f": 3.5,
   "servings": [
    {
@@ -1747,7 +1891,16 @@
   "p": 10.3,
   "c": 72.6,
   "f": 1.2,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 8
+   },
+   {
+    "label": "1 cup",
+    "grams": 120
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1759,9 +1912,18 @@
   "ml": false,
   "kcal": 350,
   "p": 7.1,
-  "c": 74.0,
+  "c": 74,
   "f": 1.1,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 70
+   },
+   {
+    "label": "1 cup",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -1811,7 +1973,7 @@
   "ml": false,
   "kcal": 378,
   "p": 7.3,
-  "c": 84.0,
+  "c": 84,
   "f": 0.9,
   "servings": [
    {
@@ -1829,13 +1991,17 @@
   ],
   "ml": false,
   "kcal": 398,
-  "p": 0.0,
-  "c": 100.0,
-  "f": 0.0,
+  "p": 0,
+  "c": 100,
+  "f": 0,
   "servings": [
    {
     "label": "1 tsp",
     "grams": 4
+   },
+   {
+    "label": "1 tbsp",
+    "grams": 12
    }
   ],
   "source": "generic"
@@ -1848,13 +2014,17 @@
   ],
   "ml": false,
   "kcal": 322,
-  "p": 0.0,
-  "c": 80.0,
-  "f": 0.0,
+  "p": 0,
+  "c": 80,
+  "f": 0,
   "servings": [
    {
     "label": "1 tbsp",
     "grams": 21
+   },
+   {
+    "label": "1 tsp",
+    "grams": 7
    }
   ],
   "source": "generic"
@@ -1868,12 +2038,16 @@
   "ml": false,
   "kcal": 313,
   "p": 5.9,
-  "c": 55.0,
-  "f": 7.0,
+  "c": 55,
+  "f": 7,
   "servings": [
    {
     "label": "1 tbsp",
     "grams": 20
+   },
+   {
+    "label": "1 tsp",
+    "grams": 7
    }
   ],
   "source": "generic"
@@ -1888,11 +2062,15 @@
   "kcal": 884,
   "p": 0,
   "c": 0,
-  "f": 100.0,
+  "f": 100,
   "servings": [
    {
     "label": "1 tbsp",
     "grams": 14
+   },
+   {
+    "label": "1 tsp",
+    "grams": 5
    }
   ],
   "source": "generic"
@@ -1907,11 +2085,15 @@
   "kcal": 884,
   "p": 0,
   "c": 0,
-  "f": 100.0,
+  "f": 100,
   "servings": [
    {
     "label": "1 tbsp",
     "grams": 14
+   },
+   {
+    "label": "1 tsp",
+    "grams": 5
    }
   ],
   "source": "generic"
@@ -1927,11 +2109,15 @@
   "kcal": 600,
   "p": 25.7,
   "c": 17.9,
-  "f": 49.0,
+  "f": 49,
   "servings": [
    {
     "label": "1 tbsp",
     "grams": 16
+   },
+   {
+    "label": "1 tsp",
+    "grams": 5
    }
   ],
   "source": "generic"
@@ -1944,8 +2130,8 @@
   ],
   "ml": false,
   "kcal": 571,
-  "p": 25.0,
-  "c": 20.0,
+  "p": 25,
+  "c": 20,
   "f": 46.5,
   "servings": [
    {
@@ -1964,8 +2150,8 @@
   "ml": false,
   "kcal": 600,
   "p": 21.2,
-  "c": 20.0,
-  "f": 50.0,
+  "c": 20,
+  "f": 50,
   "servings": [
    {
     "label": "1 handful",
@@ -1983,7 +2169,7 @@
   "ml": false,
   "kcal": 667,
   "p": 14.7,
-  "c": 13.0,
+  "c": 13,
   "f": 65.7,
   "servings": [
    {
@@ -2003,7 +2189,7 @@
   "ml": false,
   "kcal": 567,
   "p": 16.7,
-  "c": 30.0,
+  "c": 30,
   "f": 46.4,
   "servings": [
    {
@@ -2023,7 +2209,7 @@
   "ml": false,
   "kcal": 490,
   "p": 19.2,
-  "c": 40.0,
+  "c": 40,
   "f": 32.1,
   "servings": [
    {
@@ -2048,6 +2234,10 @@
    {
     "label": "1 tbsp",
     "grams": 14
+   },
+   {
+    "label": "1 tsp",
+    "grams": 5
    }
   ],
   "source": "generic"
@@ -2061,8 +2251,8 @@
   "ml": false,
   "kcal": 552,
   "p": 7.8,
-  "c": 41.0,
-  "f": 40.0,
+  "c": 41,
+  "f": 40,
   "servings": [
    {
     "label": "1 square",
@@ -2081,7 +2271,7 @@
   "kcal": 46,
   "p": 0.8,
   "c": 10.9,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 glass",
@@ -2099,13 +2289,17 @@
   ],
   "ml": true,
   "kcal": 42,
-  "p": 0.0,
+  "p": 0,
   "c": 11.2,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 can",
     "grams": 354
+   },
+   {
+    "label": "1 glass",
+    "grams": 250
    }
   ],
   "source": "generic"
@@ -2120,11 +2314,15 @@
   "kcal": 40,
   "p": 0.3,
   "c": 3.2,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 can",
     "grams": 355
+   },
+   {
+    "label": "1 pint",
+    "grams": 473
    }
   ],
   "source": "generic"
@@ -2178,7 +2376,16 @@
   "p": 1.7,
   "c": 18.7,
   "f": 1.2,
-  "servings": [],
+  "servings": [
+   {
+    "label": "½ cup seeds",
+    "grams": 85
+   },
+   {
+    "label": "1 medium",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2291,7 +2498,16 @@
   "p": 3.3,
   "c": 15.2,
   "f": 33.5,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 piece",
+    "grams": 45
+   },
+   {
+    "label": "1 cup shredded",
+    "grams": 80
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2304,7 +2520,7 @@
   "kcal": 250,
   "p": 2.5,
   "c": 61.5,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 prune",
@@ -2323,7 +2539,7 @@
   "kcal": 250,
   "p": 2.5,
   "c": 62.5,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 piece",
@@ -2362,7 +2578,12 @@
   "p": 0.4,
   "c": 15.3,
   "f": 0.1,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 90
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2373,9 +2594,9 @@
   ],
   "ml": false,
   "kcal": 260,
-  "p": 0.0,
+  "p": 0,
   "c": 64.6,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 slice",
@@ -2392,9 +2613,9 @@
   ],
   "ml": false,
   "kcal": 152,
-  "p": 1.0,
+  "p": 1,
   "c": 1.7,
-  "f": 15.0,
+  "f": 15,
   "servings": [
    {
     "label": "5 olives",
@@ -2434,7 +2655,7 @@
   "kcal": 43,
   "p": 3.5,
   "c": 9.4,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 cup",
@@ -2453,7 +2674,7 @@
   "ml": false,
   "kcal": 50,
   "p": 1.9,
-  "c": 6.0,
+  "c": 6,
   "f": 0.5,
   "servings": [
    {
@@ -2475,7 +2696,16 @@
   "p": 0.7,
   "c": 4.6,
   "f": 0.2,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 radish",
+    "grams": 10
+   },
+   {
+    "label": "1 cup sliced",
+    "grams": 115
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2526,7 +2756,7 @@
   ],
   "ml": false,
   "kcal": 36,
-  "p": 3.0,
+  "p": 3,
   "c": 6.3,
   "f": 0.8,
   "servings": [
@@ -2548,7 +2778,16 @@
   "p": 1.8,
   "c": 17.8,
   "f": 0.8,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 tsp grated",
+    "grams": 2
+   },
+   {
+    "label": "1 tbsp grated",
+    "grams": 6
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2563,7 +2802,16 @@
   "p": 1.4,
   "c": 38.1,
   "f": 0.3,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 150
+   },
+   {
+    "label": "1 cup",
+    "grams": 200
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2574,9 +2822,9 @@
   ],
   "ml": false,
   "kcal": 74,
-  "p": 2.0,
+  "p": 2,
   "c": 17.6,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 medium",
@@ -2613,8 +2861,8 @@
   "ml": false,
   "kcal": 312,
   "p": 3.4,
-  "c": 41.0,
-  "f": 15.0,
+  "c": 41,
+  "f": 15,
   "servings": [
    {
     "label": "1 portion",
@@ -2633,7 +2881,7 @@
   "kcal": 86,
   "p": 1.5,
   "c": 20.1,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 medium",
@@ -2653,8 +2901,17 @@
   "kcal": 33,
   "p": 1.6,
   "c": 6.6,
-  "f": 0.0,
-  "servings": [],
+  "f": 0,
+  "servings": [
+   {
+    "label": "½ cup",
+    "grams": 120
+   },
+   {
+    "label": "1 can",
+    "grams": 400
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2666,7 +2923,7 @@
   "ml": false,
   "kcal": 50,
   "p": 1.6,
-  "c": 8.0,
+  "c": 8,
   "f": 1.5,
   "servings": [
    {
@@ -2684,8 +2941,8 @@
   ],
   "ml": false,
   "kcal": 101,
-  "p": 1.0,
-  "c": 27.0,
+  "p": 1,
+  "c": 27,
   "f": 0.1,
   "servings": [
    {
@@ -2705,7 +2962,7 @@
   "kcal": 66,
   "p": 4.4,
   "c": 5.8,
-  "f": 4.0,
+  "f": 4,
   "servings": [
    {
     "label": "1 tsp",
@@ -2724,7 +2981,7 @@
   "kcal": 67,
   "p": 6.7,
   "c": 6.7,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 tbsp",
@@ -2743,8 +3000,13 @@
   "kcal": 100,
   "p": 19.6,
   "c": 1.7,
-  "f": 1.0,
-  "servings": [],
+  "f": 1,
+  "servings": [
+   {
+    "label": "1 fillet",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2777,7 +3039,7 @@
   "kcal": 458,
   "p": 11.6,
   "c": 0.7,
-  "f": 45.0,
+  "f": 45,
   "servings": [
    {
     "label": "1 slice",
@@ -2794,9 +3056,9 @@
   ],
   "ml": false,
   "kcal": 320,
-  "p": 15.0,
+  "p": 15,
   "c": 1.5,
-  "f": 28.0,
+  "f": 28,
   "servings": [
    {
     "label": "1 chorizo",
@@ -2832,9 +3094,9 @@
   ],
   "ml": false,
   "kcal": 366,
-  "p": 24.0,
+  "p": 24,
   "c": 0.9,
-  "f": 30.0,
+  "f": 30,
   "servings": [
    {
     "label": "1 slice",
@@ -2852,9 +3114,9 @@
   ],
   "ml": false,
   "kcal": 255,
-  "p": 13.0,
+  "p": 13,
   "c": 2.2,
-  "f": 21.0,
+  "f": 21,
   "servings": [
    {
     "label": "1 sausage",
@@ -2874,7 +3136,12 @@
   "p": 20.4,
   "c": 3.6,
   "f": 3.8,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 85
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2885,10 +3152,15 @@
   ],
   "ml": false,
   "kcal": 230,
-  "p": 18.0,
+  "p": 18,
   "c": 0,
-  "f": 17.0,
-  "servings": [],
+  "f": 17,
+  "servings": [
+   {
+    "label": "1 chop",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2902,7 +3174,12 @@
   "p": 15.5,
   "c": 0,
   "f": 23.4,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2914,7 +3191,7 @@
   "ml": false,
   "kcal": 188,
   "p": 17.6,
-  "c": 0.0,
+  "c": 0,
   "f": 12.5,
   "servings": [
    {
@@ -2933,7 +3210,7 @@
   "ml": false,
   "kcal": 152,
   "p": 17.9,
-  "c": 0.0,
+  "c": 0,
   "f": 8.9,
   "servings": [
    {
@@ -2952,7 +3229,7 @@
   ],
   "ml": false,
   "kcal": 205,
-  "p": 29.0,
+  "p": 29,
   "c": 0,
   "f": 9.5,
   "servings": [
@@ -2971,10 +3248,19 @@
   ],
   "ml": false,
   "kcal": 272,
-  "p": 26.0,
+  "p": 26,
   "c": 0,
-  "f": 18.0,
-  "servings": [],
+  "f": 18,
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 120
+   },
+   {
+    "label": "1 cup",
+    "grams": 140
+   }
+  ],
   "source": "generic"
  },
  {
@@ -2985,9 +3271,9 @@
   ],
   "ml": false,
   "kcal": 260,
-  "p": 18.0,
-  "c": 14.0,
-  "f": 15.0,
+  "p": 18,
+  "c": 14,
+  "f": 15,
   "servings": [
    {
     "label": "1 milanesa",
@@ -3005,7 +3291,7 @@
   "ml": false,
   "kcal": 205,
   "p": 20.3,
-  "c": 0.0,
+  "c": 0,
   "f": 13.4,
   "servings": [
    {
@@ -3024,9 +3310,14 @@
   "ml": false,
   "kcal": 80,
   "p": 17.6,
-  "c": 0.0,
+  "c": 0,
   "f": 0.9,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 fillet",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -3038,9 +3329,14 @@
   "ml": false,
   "kcal": 97,
   "p": 19.1,
-  "c": 0.0,
+  "c": 0,
   "f": 1.8,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 fillet",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -3054,7 +3350,12 @@
   "p": 15.6,
   "c": 3.1,
   "f": 1.4,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -3068,7 +3369,12 @@
   "p": 11.9,
   "c": 3.7,
   "f": 2.2,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 150
+   }
+  ],
   "source": "generic"
  },
  {
@@ -3098,10 +3404,15 @@
   ],
   "ml": false,
   "kcal": 183,
-  "p": 20.0,
+  "p": 20,
   "c": 5.2,
   "f": 8.7,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 100
+   }
+  ],
   "source": "generic"
  },
  {
@@ -3119,6 +3430,10 @@
    {
     "label": "1 glass",
     "grams": 250
+   },
+   {
+    "label": "1 splash",
+    "grams": 30
    }
   ],
   "source": "generic"
@@ -3150,10 +3465,15 @@
   ],
   "ml": false,
   "kcal": 353,
-  "p": 25.0,
-  "c": 0.0,
+  "p": 25,
+  "c": 0,
   "f": 26.3,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 28
+   }
+  ],
   "source": "generic"
  },
  {
@@ -3164,9 +3484,9 @@
   ],
   "ml": false,
   "kcal": 380,
-  "p": 27.0,
-  "c": 1.0,
-  "f": 30.0,
+  "p": 27,
+  "c": 1,
+  "f": 30,
   "servings": [
    {
     "label": "1 slice",
@@ -3185,7 +3505,7 @@
   "kcal": 394,
   "p": 24.8,
   "c": 0.5,
-  "f": 32.0,
+  "f": 32,
   "servings": [
    {
     "label": "1 slice",
@@ -3204,8 +3524,17 @@
   "kcal": 276,
   "p": 16.5,
   "c": 0.7,
-  "f": 23.0,
-  "servings": [],
+  "f": 23,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   },
+   {
+    "label": "1 portion",
+    "grams": 30
+   }
+  ],
   "source": "generic"
  },
  {
@@ -3218,7 +3547,7 @@
   "kcal": 325,
   "p": 7.4,
   "c": 56.4,
-  "f": 8.0,
+  "f": 8,
   "servings": [
    {
     "label": "1 tbsp",
@@ -3238,7 +3567,7 @@
   "kcal": 231,
   "p": 3.3,
   "c": 28.1,
-  "f": 12.0,
+  "f": 12,
   "servings": [
    {
     "label": "1 scoop",
@@ -3255,7 +3584,7 @@
   ],
   "ml": false,
   "kcal": 380,
-  "p": 8.0,
+  "p": 8,
   "c": 77.3,
   "f": 2.5,
   "servings": [
@@ -3274,9 +3603,9 @@
   ],
   "ml": false,
   "kcal": 430,
-  "p": 10.0,
-  "c": 72.0,
-  "f": 10.0,
+  "p": 10,
+  "c": 72,
+  "f": 10,
   "servings": [
    {
     "label": "1 cracker",
@@ -3314,7 +3643,7 @@
   "ml": false,
   "kcal": 275,
   "p": 8.9,
-  "c": 50.0,
+  "c": 50,
   "f": 3.6,
   "servings": [
    {
@@ -3370,9 +3699,9 @@
   ],
   "ml": false,
   "kcal": 290,
-  "p": 11.0,
-  "c": 27.0,
-  "f": 15.0,
+  "p": 11,
+  "c": 27,
+  "f": 15,
   "servings": [
    {
     "label": "1 empanada",
@@ -3429,7 +3758,7 @@
   "ml": false,
   "kcal": 71,
   "p": 2.5,
-  "c": 12.0,
+  "c": 12,
   "f": 1.5,
   "servings": [
    {
@@ -3448,8 +3777,8 @@
   ],
   "ml": false,
   "kcal": 387,
-  "p": 13.0,
-  "c": 78.0,
+  "p": 13,
+  "c": 78,
   "f": 4.5,
   "servings": [
    {
@@ -3468,10 +3797,19 @@
   ],
   "ml": false,
   "kcal": 356,
-  "p": 0.0,
+  "p": 0,
   "c": 87.5,
-  "f": 0.0,
-  "servings": [],
+  "f": 0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 8
+   },
+   {
+    "label": "1 tsp",
+    "grams": 3
+   }
+  ],
   "source": "generic"
  },
  {
@@ -3482,10 +3820,19 @@
   ],
   "ml": false,
   "kcal": 395,
-  "p": 13.0,
-  "c": 72.0,
+  "p": 13,
+  "c": 72,
   "f": 5.3,
-  "servings": [],
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 7
+   },
+   {
+    "label": "½ cup",
+    "grams": 55
+   }
+  ],
   "source": "generic"
  },
  {
@@ -3497,7 +3844,7 @@
   "ml": false,
   "kcal": 278,
   "p": 0.4,
-  "c": 69.0,
+  "c": 69,
   "f": 0.1,
   "servings": [
    {
@@ -3535,7 +3882,7 @@
   "ml": false,
   "kcal": 530,
   "p": 6.8,
-  "c": 55.0,
+  "c": 55,
   "f": 30.4,
   "servings": [
    {
@@ -3553,9 +3900,9 @@
   ],
   "ml": false,
   "kcal": 470,
-  "p": 6.0,
-  "c": 68.0,
-  "f": 19.0,
+  "p": 6,
+  "c": 68,
+  "f": 19,
   "servings": [
    {
     "label": "1 biscuit",
@@ -3593,7 +3940,7 @@
   "kcal": 536,
   "p": 7.1,
   "c": 53.6,
-  "f": 35.0,
+  "f": 35,
   "servings": [
    {
     "label": "1 bag",
@@ -3668,9 +4015,9 @@
   ],
   "ml": false,
   "kcal": 600,
-  "p": 21.0,
-  "c": 17.0,
-  "f": 50.0,
+  "p": 21,
+  "c": 17,
+  "f": 50,
   "servings": [
    {
     "label": "1 tbsp",
@@ -3690,7 +4037,7 @@
   "kcal": 567,
   "p": 28.8,
   "c": 11.5,
-  "f": 46.0,
+  "f": 46,
   "servings": [
    {
     "label": "1 tbsp",
@@ -3709,8 +4056,8 @@
   "ml": false,
   "kcal": 525,
   "p": 18.3,
-  "c": 13.0,
-  "f": 42.0,
+  "c": 13,
+  "f": 42,
   "servings": [
    {
     "label": "1 tbsp",
@@ -3727,7 +4074,7 @@
   ],
   "ml": false,
   "kcal": 620,
-  "p": 20.0,
+  "p": 20,
   "c": 3.1,
   "f": 53.6,
   "servings": [
@@ -3804,9 +4151,9 @@
   ],
   "ml": true,
   "kcal": 47,
-  "p": 0.0,
+  "p": 0,
   "c": 11.7,
-  "f": 0.0,
+  "f": 0,
   "servings": [
    {
     "label": "1 glass",
@@ -3831,6 +4178,10 @@
    {
     "label": "1 can",
     "grams": 354
+   },
+   {
+    "label": "1 glass",
+    "grams": 250
    }
   ],
   "source": "generic"
@@ -3945,6 +4296,10 @@
    {
     "label": "1 glass",
     "grams": 250
+   },
+   {
+    "label": "1 splash",
+    "grams": 30
    }
   ],
   "source": "generic"
@@ -3957,13 +4312,17 @@
   ],
   "ml": true,
   "kcal": 45,
-  "p": 3.0,
+  "p": 3,
   "c": 3.8,
   "f": 1.8,
   "servings": [
    {
     "label": "1 glass",
     "grams": 250
+   },
+   {
+    "label": "1 splash",
+    "grams": 30
    }
   ],
   "source": "generic"
@@ -3984,6 +4343,10 @@
    {
     "label": "1 glass",
     "grams": 250
+   },
+   {
+    "label": "1 splash",
+    "grams": 30
    }
   ],
   "source": "generic"

@@ -7,7 +7,7 @@ use crate::data::{Event, Kind, Units};
 use crate::search::{self, Hit};
 use crate::theme::*;
 use crate::view::{BACKSPACE, BARCODE, Frame, LABEL_ICON, PHOTO_ICON, PLATE_ICON, amount_text};
-use crate::{AmountMode, AmountOf, AmountSheet, KcalMode, KcalSheet, ScanKind, Screen, State, data};
+use crate::{AmountMode, AmountOf, AmountSheet, AmountUnit, KcalMode, KcalSheet, ScanKind, Screen, State, data};
 
 /// A 3 × 4 keypad. The bottom-left key is `.` (decimals), `±` (sign) or nothing.
 fn pad(key: &str, corner: Option<char>, on: fn(&mut State, char)) -> El {
@@ -253,6 +253,12 @@ pub fn weight(s: &State, digits: &str, _fr: &Frame) -> El {
 
 fn amount_key(s: &mut State, key: char) {
     if let Some(Screen::Amount(a)) = s.stack.last_mut() {
+        if a.fresh {
+            a.fresh = false;
+            if key.is_ascii_digit() {
+                a.digits.clear();
+            }
+        }
         State::pad_key(&mut a.digits, key, true, 6);
     }
 }
@@ -260,7 +266,26 @@ fn amount_key(s: &mut State, key: char) {
 fn set_amount(s: &mut State, v: String) {
     if let Some(Screen::Amount(a)) = s.stack.last_mut() {
         a.digits = v;
+        a.fresh = true;
     }
+}
+
+fn unit_pill(key: String, label: String, active: bool, u: AmountUnit) -> El {
+    let pal = p();
+    let (fill, color, border) = if active { (pal.text, pal.bg, pal.text) } else { (pal.bg, pal.text, pal.line) };
+    row()
+        .key(key)
+        .h(36.0)
+        .px(12.0)
+        .center()
+        .radius(RADIUS)
+        .fill(fill)
+        .border(1.0, border)
+        .press_scale(0.96)
+        .role("button")
+        .label(label.clone())
+        .child(text(label).font(SMALL).color(color).nowrap())
+        .on_press(move |s: &mut State| s.set_amount_unit(u))
 }
 
 fn macros_line(n: &data::Nutr) -> String {
@@ -271,36 +296,57 @@ fn macros_line(n: &data::Nutr) -> String {
 pub fn amount(s: &State, a: &AmountSheet, _fr: &Frame) -> El {
     let pal = p();
     let u = s.units();
-    let show = |g: f64| {
-        let v = u.show_g(g);
-        dec(if u == Units::Imperial { (v * 10.0).round() / 10.0 } else { v.round() })
-    };
     let mut c = col().w_full().gap(10.0);
+    let mut unit_row = row().w_full().gap(6.0).scroll_x().key("amount-units");
     let mut chips = row().w_full().gap(6.0).scroll_x().key("amount-chips");
-    let unit: String;
     let mut links = row().w_full().gap(16.0);
+    let unit_label: String;
+    let mut equiv = String::new();
+    let mut is_ml = false;
+    let is_meal = matches!(a.of, AmountOf::Meal(_));
+
     match &a.of {
         AmountOf::Food(id) => {
             let Some(f) = s.store.foods.get(id) else { return c.child(text("This product is gone").font(BODY).color(pal.muted)) };
-            unit = match (u, f.ml) {
-                (Units::Metric, false) => "g".into(),
-                (Units::Metric, true) => "ml".into(),
-                (Units::Imperial, false) => "oz".into(),
-                (Units::Imperial, true) => "fl oz".into(),
-            };
+            is_ml = f.ml;
+            let metric_u = if f.ml { "ml" } else { "g" };
+            let imp_u = if f.ml { "fl oz" } else { "oz" };
+
             c = c.child(text(f.title()).font(TITLE).color(pal.text).truncate()).child(
                 text(format!("{} kcal per 100 {}  ·  {}", whole(f.kcal), f.unit(), macros_line(&f.per_100())))
                     .font(SMALL)
                     .color(pal.muted)
                     .truncate(),
             );
+
+            // Unit picker: user's weight/volume unit, then product portions/servings, then alternate weight unit.
+            let (first_u, first_lbl, second_u, second_lbl) = if u == Units::Imperial {
+                (AmountUnit::Oz, imp_u, AmountUnit::Grams, metric_u)
+            } else {
+                (AmountUnit::Grams, metric_u, AmountUnit::Oz, imp_u)
+            };
+            unit_row = unit_row.child(unit_pill("u-w1".into(), first_lbl.into(), a.unit == first_u, first_u));
             for (i, sv) in f.servings.iter().enumerate() {
-                let v = show(sv.grams);
-                let label = format!("{} · {}", sv.label, amount_text(s, sv.grams, f.ml));
-                chips = chips.child(chip(&label, a.digits == v).key(format!("sv-{i}")).on_press(move |s: &mut State| set_amount(s, v.clone())));
+                let lbl = format!("{} · {}", sv.label, amount_text(s, sv.grams, f.ml));
+                unit_row = unit_row.child(unit_pill(format!("u-sv-{i}"), lbl, a.unit == AmountUnit::Serving(i), AmountUnit::Serving(i)));
             }
-            let hundred = show(100.0);
-            chips = chips.child(chip(&amount_text(s, 100.0, f.ml), a.digits == hundred).key("sv-100").on_press(move |s: &mut State| set_amount(s, hundred.clone())));
+            unit_row = unit_row.child(unit_pill("u-w2".into(), second_lbl.into(), a.unit == second_u, second_u));
+
+            unit_label = match a.unit {
+                AmountUnit::Grams => metric_u.into(),
+                AmountUnit::Oz => imp_u.into(),
+                AmountUnit::Serving(i) => match f.servings.get(i) {
+                    Some(sv) => {
+                        if let Some(t) = a.digits.parse::<f64>().ok().filter(|v| *v > 0.0) {
+                            equiv = format!("· {}", amount_text(s, t * sv.grams, f.ml));
+                        }
+                        if a.digits == "1" { sv.label.clone() } else { format!("× {}", sv.label) }
+                    }
+                    None => metric_u.into(),
+                },
+                AmountUnit::Portions => "portions".into(),
+            };
+
             let fid = id.clone();
             links = links.child(
                 text("Edit product").font(SMALL).color(pal.muted).key("edit-product").role("button").on_press(move |s: &mut State| s.edit_product(&fid)),
@@ -309,28 +355,36 @@ pub fn amount(s: &State, a: &AmountSheet, _fr: &Frame) -> El {
         AmountOf::Meal(id) => {
             let Some(m) = s.store.meal(id) else { return c.child(text("This meal is gone").font(BODY).color(pal.muted)) };
             let total = m.total(&s.store.foods);
-            unit = if a.grams { u.food().into() } else if a.digits == "1" { "portion".into() } else { "portions".into() };
-            let per = if m.portions > 1.0 { format!("{} kcal per portion ({} portions)", whole(total.kcal / m.portions), dec(m.portions)) } else { format!("{} kcal", whole(total.kcal)) };
+            let per = if m.portions > 1.0 {
+                format!("{} kcal per portion ({} portions)", whole(total.kcal / m.portions), dec(m.portions))
+            } else {
+                format!("{} kcal", whole(total.kcal))
+            };
             c = c.child(text(format!("◆ {}", m.name)).font(TITLE).color(pal.text).truncate()).child(text(per).font(SMALL).color(pal.muted));
-            if let Some(cooked) = m.cooked_g {
-                let grams = a.grams;
-                c = c.child(
-                    segmented("amount-unit", &[(false, "Portions"), (true, "Weight")], grams, |s, v, _| {
-                        if let Some(Screen::Amount(a)) = s.stack.last_mut() {
-                            if a.grams != v {
-                                a.grams = v;
-                                a.digits = if v { String::new() } else { "1".into() };
-                            }
-                        }
-                    }),
-                );
-                let _ = cooked;
-            }
-            if !a.grams {
-                for (i, v) in ["0.5", "1", "1.5", "2"].into_iter().enumerate() {
-                    chips = chips.child(chip(&format!("× {v}"), a.digits == v).key(format!("pt-{i}")).on_press(move |s: &mut State| set_amount(s, v.to_owned())));
+
+            unit_row = unit_row.child(unit_pill("u-pt".into(), "Portions".into(), a.unit == AmountUnit::Portions, AmountUnit::Portions));
+            if let Some(w) = m.weight_g() {
+                let (first_u, first_lbl, second_u, second_lbl) = if u == Units::Imperial {
+                    (AmountUnit::Oz, "oz", AmountUnit::Grams, "g")
+                } else {
+                    (AmountUnit::Grams, "g", AmountUnit::Oz, "oz")
+                };
+                unit_row = unit_row
+                    .child(unit_pill("u-w1".into(), first_lbl.into(), a.unit == first_u, first_u))
+                    .child(unit_pill("u-w2".into(), second_lbl.into(), a.unit == second_u, second_u));
+                if a.unit == AmountUnit::Portions {
+                    if let Some(t) = a.digits.parse::<f64>().ok().filter(|v| *v > 0.0) {
+                        equiv = format!("· {}", amount_text(s, w * t / m.portions.max(0.01), false));
+                    }
                 }
             }
+
+            unit_label = match a.unit {
+                AmountUnit::Grams => "g".into(),
+                AmountUnit::Oz => "oz".into(),
+                _ => if a.digits == "1" { "portion".into() } else { "portions".into() },
+            };
+
             let mid = id.clone();
             links = links.child(text("Edit meal").font(SMALL).color(pal.muted).key("edit-meal").role("button").on_press(move |s: &mut State| s.edit_meal(&mid)));
             if a.mode == AmountMode::Log {
@@ -340,6 +394,35 @@ pub fn amount(s: &State, a: &AmountSheet, _fr: &Frame) -> El {
             }
         }
     }
+
+    // Context-aware quick amount chips for the selected unit.
+    match a.unit {
+        AmountUnit::Serving(_) | AmountUnit::Portions => {
+            for (i, (val, lbl)) in [("0.5", "½"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("3", "3")].into_iter().enumerate() {
+                chips = chips.child(chip(lbl, a.digits == val).key(format!("qa-{i}")).on_press(move |s: &mut State| set_amount(s, val.to_owned())));
+            }
+        }
+        AmountUnit::Grams => {
+            let suffix = if is_ml { "ml" } else { "g" };
+            let presets: [&str; 5] = if is_ml {
+                ["100", "200", "250", "330", "500"]
+            } else if is_meal {
+                ["100", "200", "300", "400", "500"]
+            } else {
+                ["50", "100", "150", "200", "250"]
+            };
+            for (i, val) in presets.into_iter().enumerate() {
+                chips = chips.child(chip(&format!("{val} {suffix}"), a.digits == val).key(format!("qa-{i}")).on_press(move |s: &mut State| set_amount(s, val.to_owned())));
+            }
+        }
+        AmountUnit::Oz => {
+            let suffix = if is_ml { "fl oz" } else { "oz" };
+            for (i, val) in ["1", "2", "4", "6", "8"].into_iter().enumerate() {
+                chips = chips.child(chip(&format!("{val} {suffix}"), a.digits == val).key(format!("qa-{i}")).on_press(move |s: &mut State| set_amount(s, val.to_owned())));
+            }
+        }
+    }
+
     let n = s.amount_nutr(a);
     let result = match n {
         Some(n) => format!("= {} kcal   {}", whole(n.kcal), macros_line(&n)),
@@ -351,7 +434,9 @@ pub fn amount(s: &State, a: &AmountSheet, _fr: &Frame) -> El {
         AmountMode::EditEntry(_) | AmountMode::EditItem(_) => "Save",
     };
     let ready = a.digits.parse::<f64>().is_ok_and(|v| v > 0.0);
-    c.child(display(&a.digits, &unit, pal.text))
+    let display_unit = if equiv.is_empty() { unit_label } else { format!("{unit_label}  {equiv}") };
+    c.child(unit_row.child(el().grow(1.0)))
+        .child(display(&a.digits, &display_unit, pal.text))
         .child(text(result).font(BODY_STRONG).color(pal.accent_ink).key("amount-result"))
         .child(chips.child(el().grow(1.0)))
         .child(pad("amount-pad", Some('.'), amount_key))

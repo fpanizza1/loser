@@ -1,6 +1,6 @@
 [package]
 name = "loser"
-version = "0.1.1"
+version = "0.1.2"
 license = "MIT"
 edition = "2024"
 description = "A calorie and weight tracker: simple, snappy, no bloat. Built on Rune."

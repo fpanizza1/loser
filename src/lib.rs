@@ -109,12 +109,32 @@ pub enum AmountMode {
     EditItem(usize),
 }
 
+/// The unit typed on the amount sheet's keypad.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AmountUnit {
+    /// Grams (or ml for liquids).
+    Grams,
+    /// Ounces (or fl oz for liquids).
+    Oz,
+    /// One of a product's serving sizes (`Food.servings[i]`).
+    Serving(usize),
+    /// Meal portions (`AmountOf::Meal`).
+    Portions,
+}
+
+impl AmountUnit {
+    pub fn is_weight(self) -> bool {
+        matches!(self, AmountUnit::Grams | AmountUnit::Oz)
+    }
+}
+
 pub struct AmountSheet {
     pub of: AmountOf,
     pub mode: AmountMode,
     pub digits: String,
-    /// Meals with a cooked weight: grams rather than portions.
-    pub grams: bool,
+    pub unit: AmountUnit,
+    /// Pre-filled amount: the first digit pressed replaces it rather than appending.
+    pub fresh: bool,
 }
 
 /// The product form: new (by hand, from a label scan) or editing.
@@ -134,8 +154,8 @@ pub struct ProductForm {
     pub sat: TextEdit,
     pub fibre: TextEdit,
     pub salt: TextEdit,
-    pub serving_label: TextEdit,
-    pub serving_g: TextEdit,
+    /// Custom portion/serving units: `(label, grams/ml)` pairs.
+    pub servings: Vec<(TextEdit, TextEdit)>,
     /// The less used fields are open.
     pub more: bool,
     /// After saving: open the amount sheet for it (to log, or to add to a meal).
@@ -749,29 +769,79 @@ impl State {
 
     // The amount sheet.
 
+    fn default_weight_unit(&self) -> AmountUnit {
+        if self.units() == data::Units::Imperial { AmountUnit::Oz } else { AmountUnit::Grams }
+    }
+
+    /// If `g` is a clean half-step multiple of one of `f`'s servings, returns `(index, count)`.
+    fn serving_match(f: &Food, g: f64) -> Option<(usize, f64)> {
+        for (i, sv) in f.servings.iter().enumerate() {
+            if sv.grams <= 0.0 {
+                continue;
+            }
+            let n = g / sv.grams;
+            let half = (n * 2.0).round() / 2.0;
+            if (0.5..=20.0).contains(&half) && (n - half).abs() < 0.02 {
+                return Some((i, half));
+            }
+        }
+        None
+    }
+
     pub fn open_amount(&mut self, of: AmountOf, mode: AmountMode) {
         let key = match &of {
             AmountOf::Food(id) => format!("f:{id}"),
             AmountOf::Meal(id) => format!("m:{id}"),
         };
-        let cooked = match &of {
-            AmountOf::Meal(id) => self.store.meal(id).and_then(|m| m.cooked_g).is_some(),
-            _ => false,
+        let weight_unit = self.default_weight_unit();
+        let fmt_weight = |g: f64| match weight_unit {
+            AmountUnit::Oz => theme::dec((g / data::G_PER_OZ * 10.0).round() / 10.0),
+            _ => theme::dec(if g < 10.0 { (g * 10.0).round() / 10.0 } else { g.round() }),
         };
-        let mut digits = String::new();
-        let mut grams = cooked;
+        let food_unit_and_digits = |f: Option<&Food>, g: f64| -> (AmountUnit, String) {
+            if let Some((i, n)) = f.and_then(|f| State::serving_match(f, g)) {
+                (AmountUnit::Serving(i), theme::dec(n))
+            } else {
+                (weight_unit, fmt_weight(g))
+            }
+        };
+
+        let (mut unit, mut digits) = match &of {
+            AmountOf::Food(id) => {
+                let f = self.store.foods.get(id);
+                if f.is_some_and(|f| !f.servings.is_empty()) {
+                    (AmountUnit::Serving(0), "1".into())
+                } else {
+                    (weight_unit, if weight_unit == AmountUnit::Oz { "4".into() } else { "100".into() })
+                }
+            }
+            AmountOf::Meal(id) => {
+                let m = self.store.meal(id);
+                if m.and_then(|m| m.cooked_g).is_some() {
+                    let per = m.and_then(|m| m.weight_g().map(|w| w / m.portions.max(1.0))).unwrap_or(100.0);
+                    (weight_unit, fmt_weight(per))
+                } else {
+                    (AmountUnit::Portions, "1".into())
+                }
+            }
+        };
+
         match &mode {
             AmountMode::EditEntry(id) => {
                 if let Some(e) = self.store.event(id) {
                     match &e.kind {
-                        Kind::Food { g, .. } => digits = self.show_g(*g),
+                        Kind::Food { food, g, .. } => {
+                            let (u, d) = food_unit_and_digits(self.store.foods.get(food), *g);
+                            unit = u;
+                            digits = d;
+                        }
                         Kind::Meal { portions: Some(p), .. } => {
+                            unit = AmountUnit::Portions;
                             digits = theme::dec(*p);
-                            grams = false;
                         }
                         Kind::Meal { g: Some(g), .. } => {
-                            digits = self.show_g(*g);
-                            grams = true;
+                            unit = weight_unit;
+                            digits = fmt_weight(*g);
                         }
                         _ => {}
                     }
@@ -779,37 +849,154 @@ impl State {
             }
             AmountMode::EditItem(i) => {
                 if let Some(Screen::Meal(m)) = self.stack.last() {
-                    if let Some(Item::Food { g, .. }) = m.items.get(*i) {
-                        digits = self.show_g(*g);
+                    if let Some(Item::Food { food, g }) = m.items.get(*i) {
+                        let (u, d) = food_unit_and_digits(self.store.foods.get(food), *g);
+                        unit = u;
+                        digits = d;
                     }
                 }
             }
             _ => {
-                if let AmountOf::Meal(_) = of {
-                    if !cooked {
-                        digits = "1".into();
+                if let Some(&last) = self.usage.last_amount.get(&key) {
+                    match &of {
+                        AmountOf::Food(id) => {
+                            let (u, d) = food_unit_and_digits(self.store.foods.get(id), last);
+                            unit = u;
+                            digits = d;
+                        }
+                        AmountOf::Meal(id) => {
+                            let in_grams = self.usage.last_meal_grams.get(&key).copied().unwrap_or(false)
+                                && self.store.meal(id).and_then(|m| m.weight_g()).is_some();
+                            if in_grams {
+                                unit = weight_unit;
+                                digits = fmt_weight(last);
+                            } else {
+                                unit = AmountUnit::Portions;
+                                digits = theme::dec(last);
+                            }
+                        }
                     }
-                }
-                if let Some(a) = self.usage.last_amount.get(&key) {
-                    let in_grams = matches!(of, AmountOf::Food(_)) || cooked;
-                    digits = if in_grams { self.show_g(*a) } else { theme::dec(*a) };
                 }
             }
         }
-        self.stack.push(Screen::Amount(AmountSheet { of, mode, digits, grams }));
+        self.stack.push(Screen::Amount(AmountSheet { of, mode, digits, unit, fresh: true }));
+    }
+
+    /// Switches the active unit on the amount sheet, converting typed amounts or picking a sensible default.
+    pub fn set_amount_unit(&mut self, next: AmountUnit) {
+        let Some(Screen::Amount(a)) = self.stack.last() else { return };
+        if a.unit == next {
+            return;
+        }
+        let of = a.of.clone();
+        let prev_unit = a.unit;
+        let fresh = a.fresh;
+        let typed = a.digits.parse::<f64>().ok().filter(|v| *v > 0.0);
+
+        let cur_g: Option<f64> = typed.and_then(|t| match &of {
+            AmountOf::Food(_) => Some(self.amount_value(a, t)),
+            AmountOf::Meal(id) => {
+                let m = self.store.meal(id)?;
+                if prev_unit == AmountUnit::Portions {
+                    Some(m.weight_g()? * t / m.portions.max(0.01))
+                } else {
+                    Some(self.amount_value(a, t))
+                }
+            }
+        });
+
+        let fmt_g = |g: f64| theme::dec(if g < 10.0 { (g * 10.0).round() / 10.0 } else { g.round() });
+        let fmt_oz = |g: f64| theme::dec((g / data::G_PER_OZ * 10.0).round() / 10.0);
+
+        let digits = if !fresh {
+            if let Some(g) = cur_g {
+                match next {
+                    AmountUnit::Grams => fmt_g(g),
+                    AmountUnit::Oz => fmt_oz(g),
+                    AmountUnit::Serving(i) => {
+                        let sv = match &of {
+                            AmountOf::Food(id) => self.store.foods.get(id).and_then(|f| f.servings.get(i)).map(|s| s.grams),
+                            _ => None,
+                        };
+                        match sv.filter(|s| *s > 0.0) {
+                            Some(sv_g) => theme::dec(((g / sv_g) * 10.0).round().max(1.0) / 10.0),
+                            None => "1".into(),
+                        }
+                    }
+                    AmountUnit::Portions => match &of {
+                        AmountOf::Meal(id) => match self.store.meal(id).and_then(|m| m.weight_g().map(|w| (w, m.portions))) {
+                            Some((w, p)) => theme::dec(((g / w * p) * 10.0).round().max(1.0) / 10.0),
+                            None => "1".into(),
+                        },
+                        _ => "1".into(),
+                    },
+                }
+            } else {
+                match next {
+                    AmountUnit::Serving(_) | AmountUnit::Portions => "1".into(),
+                    AmountUnit::Grams => "100".into(),
+                    AmountUnit::Oz => "4".into(),
+                }
+            }
+        } else {
+            match next {
+                AmountUnit::Serving(_) | AmountUnit::Portions => "1".into(),
+                AmountUnit::Grams => match (&of, prev_unit) {
+                    (AmountOf::Food(id), AmountUnit::Serving(i)) => self
+                        .store
+                        .foods
+                        .get(id)
+                        .and_then(|f| f.servings.get(i))
+                        .map(|s| fmt_g(s.grams))
+                        .unwrap_or_else(|| "100".into()),
+                    (AmountOf::Food(_), AmountUnit::Oz) => cur_g.map(fmt_g).unwrap_or_else(|| "100".into()),
+                    (AmountOf::Meal(id), _) => self
+                        .store
+                        .meal(id)
+                        .and_then(|m| m.weight_g().map(|w| fmt_g(w / m.portions.max(1.0))))
+                        .unwrap_or_else(|| "100".into()),
+                    _ => "100".into(),
+                },
+                AmountUnit::Oz => match (&of, prev_unit) {
+                    (AmountOf::Food(id), AmountUnit::Serving(i)) => self
+                        .store
+                        .foods
+                        .get(id)
+                        .and_then(|f| f.servings.get(i))
+                        .map(|s| fmt_oz(s.grams))
+                        .unwrap_or_else(|| "4".into()),
+                    (AmountOf::Food(_), AmountUnit::Grams) => cur_g.map(fmt_oz).unwrap_or_else(|| "4".into()),
+                    (AmountOf::Meal(id), _) => self
+                        .store
+                        .meal(id)
+                        .and_then(|m| m.weight_g().map(|w| fmt_oz(w / m.portions.max(1.0))))
+                        .unwrap_or_else(|| "4".into()),
+                    _ => "4".into(),
+                },
+            }
+        };
+
+        if let Some(Screen::Amount(a)) = self.stack.last_mut() {
+            a.unit = next;
+            a.digits = digits;
+            a.fresh = true;
+        }
     }
 
     /// What the amount sheet's amount comes to.
     pub fn amount_nutr(&self, a: &AmountSheet) -> Option<Nutr> {
         let typed: f64 = a.digits.parse().ok()?;
+        if typed <= 0.0 {
+            return None;
+        }
         let v = self.amount_value(a, typed);
         match &a.of {
             AmountOf::Food(id) => Some(self.store.foods.get(id)?.for_grams(v)),
             AmountOf::Meal(id) => {
                 let m = self.store.meal(id)?;
                 let total = m.total(&self.store.foods);
-                if a.grams {
-                    Some(total.scaled(v / m.cooked_g?.max(1.0)))
+                if a.unit.is_weight() {
+                    Some(total.scaled(v / m.weight_g()?.max(1.0)))
                 } else {
                     Some(total.scaled(v / m.portions.max(0.01)))
                 }
@@ -817,10 +1004,18 @@ impl State {
         }
     }
 
-    /// The amount sheet's number in stored units: grams (from g or oz), or portions.
+    /// The amount sheet's number in stored units: grams/ml (for foods or meals by weight), or portions (for meals).
     pub fn amount_value(&self, a: &AmountSheet, typed: f64) -> f64 {
-        let in_grams = matches!(a.of, AmountOf::Food(_)) || a.grams;
-        if in_grams { (self.units().to_g(typed) * 10.0).round() / 10.0 } else { typed }
+        let round1 = |x: f64| (x * 10.0).round() / 10.0;
+        match a.unit {
+            AmountUnit::Grams => round1(typed),
+            AmountUnit::Oz => round1(typed * data::G_PER_OZ),
+            AmountUnit::Serving(i) => match &a.of {
+                AmountOf::Food(id) => self.store.foods.get(id).and_then(|f| f.servings.get(i)).map(|sv| round1(typed * sv.grams)).unwrap_or(0.0),
+                AmountOf::Meal(_) => typed,
+            },
+            AmountUnit::Portions => typed,
+        }
     }
 
     pub fn submit_amount(&mut self, tx: &mut Tx) {
@@ -832,7 +1027,7 @@ impl State {
             return;
         }
         let n = n.rounded();
-        let (of, mode, grams) = (a.of.clone(), a.mode.clone(), a.grams);
+        let (of, mode, by_weight) = (a.of.clone(), a.mode.clone(), a.unit.is_weight());
         self.stack.pop();
         let kind = match &of {
             AmountOf::Food(id) => {
@@ -841,7 +1036,7 @@ impl State {
             }
             AmountOf::Meal(id) => {
                 let label = self.store.meal(id).map(|m| m.name.clone()).unwrap_or_default();
-                let (portions, g) = if grams { (None, Some(v)) } else { (Some(v), None) };
+                let (portions, g) = if by_weight { (None, Some(v)) } else { (Some(v), None) };
                 Kind::Meal { meal: id.clone(), label, portions, g, n }
             }
         };
@@ -860,7 +1055,7 @@ impl State {
                 } else if let (AmountOf::Meal(meal), Some(Screen::Meal(m))) = (&of, self.stack.last_mut()) {
                     // A meal inside a meal: its items, scaled.
                     if let Some(inner) = self.store.meals.iter().find(|x| &x.id == meal) {
-                        let k = if grams { v / inner.cooked_g.unwrap_or(1.0).max(1.0) } else { v / inner.portions.max(0.01) };
+                        let k = if by_weight { v / inner.weight_g().unwrap_or(1.0).max(1.0) } else { v / inner.portions.max(0.01) };
                         for item in &inner.items {
                             m.items.push(match item {
                                 Item::Food { food, g } => Item::Food { food: food.clone(), g: (g * k * 10.0).round() / 10.0 },
@@ -962,8 +1157,8 @@ impl State {
                 Kind::Food { food, g, .. } if self.store.foods.contains_key(food) => items.push(Item::Food { food: food.clone(), g: *g }),
                 Kind::Meal { meal, portions, g, .. } => {
                     if let Some(m) = self.store.meal(meal) {
-                        let k = match (portions, g, m.cooked_g) {
-                            (_, Some(g), Some(c)) => g / c.max(1.0),
+                        let k = match (portions, g, m.weight_g()) {
+                            (_, Some(g), Some(w)) => g / w.max(1.0),
                             (Some(p), _, _) => p / m.portions.max(0.01),
                             _ => 1.0,
                         };
@@ -1012,7 +1207,7 @@ impl State {
         let AmountOf::Meal(id) = &a.of else { return };
         let Some(m) = self.store.meal(id).cloned() else { return };
         let typed = a.digits.parse::<f64>().unwrap_or(1.0);
-        let portions = if a.grams { self.amount_value(a, typed) / m.cooked_g.unwrap_or(1.0).max(1.0) * m.portions } else { typed };
+        let portions = if a.unit.is_weight() { self.amount_value(a, typed) / m.weight_g().unwrap_or(1.0).max(1.0) * m.portions } else { typed };
         self.stack.pop();
         self.stack.push(Screen::Meal(MealForm {
             id: None,
@@ -1104,9 +1299,8 @@ impl State {
         form.sat = edit(opt_dec(f.sat_fat));
         form.fibre = edit(opt_dec(f.fibre));
         form.salt = edit(opt_dec(f.salt));
-        if let Some(sv) = f.servings.first() {
-            form.serving_label = edit(sv.label.clone());
-            form.serving_g = edit(theme::dec(sv.grams));
+        if !f.servings.is_empty() {
+            form.servings = f.servings.into_iter().map(|sv| (edit(sv.label), edit(theme::dec(sv.grams)))).collect();
         }
         self.stack.push(Screen::Product(form));
     }
@@ -1132,7 +1326,7 @@ impl State {
         Ok((kcal, p, c, fat))
     }
 
-    pub fn save_product(&mut self) {
+    pub fn save_product(&mut self, follow: bool) {
         let Some(Screen::Product(form)) = self.stack.last() else { return };
         let (kcal, p, c, fat) = match State::check_product(form) {
             Ok(v) => v,
@@ -1140,16 +1334,13 @@ impl State {
         };
         let id = form.id.clone().or_else(|| form.barcode.clone()).unwrap_or_else(|| format!("p_{}", data::new_id()));
         let mut servings = Vec::new();
-        if let Some(g) = parse(&form.serving_g).filter(|g| *g > 0.0) {
-            let label = form.serving_label.text.trim();
-            servings.push(data::Serving { label: if label.is_empty() { "1 serving".into() } else { label.to_owned() }, grams: g });
+        for (lbl, g_edit) in &form.servings {
+            if let Some(g) = parse(g_edit).filter(|g| *g > 0.0) {
+                let label = lbl.text.trim();
+                servings.push(data::Serving { label: if label.is_empty() { "1 portion".into() } else { label.to_owned() }, grams: g });
+            }
         }
-        // The form edits the first serving; others (the built-in foods have several) stay.
-        let old = self.store.foods.get(&id);
-        if let Some(old) = old {
-            servings.extend(old.servings.iter().skip(1).cloned());
-        }
-        let aliases = old.map(|o| o.aliases.clone()).unwrap_or_default();
+        let aliases = self.store.foods.get(&id).map(|o| o.aliases.clone()).unwrap_or_default();
         let food = Food {
             id: id.clone(),
             name: form.name.text.trim().to_owned(),
@@ -1168,7 +1359,7 @@ impl State {
             servings,
             source: form.source,
         };
-        let then = form.then.clone();
+        let then = if follow { form.then.clone() } else { None };
         self.stack.pop();
         self.store.put_food(food);
         match then {
@@ -1627,8 +1818,7 @@ pub(crate) fn product_form(id: Option<String>, name: &str, barcode: Option<Strin
         sat: edit(""),
         fibre: edit(""),
         salt: edit(""),
-        serving_label: edit(""),
-        serving_g: edit(""),
+        servings: vec![(edit(""), edit(""))],
         more: false,
         then,
         confidence: None,
@@ -1651,9 +1841,9 @@ fn label_form(l: net::Label, barcode: Option<String>, then: AmountMode) -> Produ
     f.sat = d(l.sat_fat);
     f.fibre = d(l.fibre);
     f.salt = d(l.salt);
-    if let Some(sv) = l.servings.into_iter().next() {
-        f.serving_label = edit(sv.label);
-        f.serving_g = edit(theme::dec(sv.grams));
+    let svs: Vec<_> = ai::expand_servings(l.servings).into_iter().map(|sv| (edit(sv.label), edit(theme::dec(sv.grams)))).collect();
+    if !svs.is_empty() {
+        f.servings = svs;
     }
     f.more = true;
     f.confidence = l.confidence;

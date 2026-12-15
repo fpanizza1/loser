@@ -18,23 +18,28 @@ pub enum Hit {
 pub struct Usage {
     pub count: HashMap<String, u32>,
     pub last: HashMap<String, NaiveDate>,
-    /// The grams (products) or portions (meals) used the last time.
+    /// The grams (products) or portions/grams (meals) used the last time.
     pub last_amount: HashMap<String, f64>,
+    /// For meals: whether the last logged amount was in grams rather than portions.
+    pub last_meal_grams: HashMap<String, bool>,
 }
 
 impl Usage {
     pub fn of(store: &Store) -> Usage {
         let mut u = Usage::default();
         for e in store.live() {
-            let (id, amount) = match &e.kind {
-                Kind::Food { food, g, .. } => (format!("f:{food}"), Some(*g)),
-                Kind::Meal { meal, portions, g, .. } => (format!("m:{meal}"), portions.or(*g)),
+            let (id, amount, meal_grams) = match &e.kind {
+                Kind::Food { food, g, .. } => (format!("f:{food}"), Some(*g), None),
+                Kind::Meal { meal, portions, g, .. } => (format!("m:{meal}"), portions.or(*g), Some(portions.is_none() && g.is_some())),
                 _ => continue,
             };
             *u.count.entry(id.clone()).or_insert(0) += 1;
             u.last.insert(id.clone(), e.day());
             if let Some(a) = amount {
-                u.last_amount.insert(id, a);
+                u.last_amount.insert(id.clone(), a);
+            }
+            if let Some(mg) = meal_grams {
+                u.last_meal_grams.insert(id, mg);
             }
         }
         u

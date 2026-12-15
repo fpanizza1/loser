@@ -12,7 +12,12 @@ const LABEL_PROMPT = `This photo should show the nutrition facts table of a pack
 per 100 g (or per 100 ml for drinks: set per_100 to "ml"). If the table only gives values per serving, convert them to \
 per 100 using the stated serving weight and say so in notes. If energy is only in kJ, convert to kcal (divide by 4.184). \
 Use null for anything the label doesn't show; never guess numbers that aren't printed. List the serving sizes the label \
-states, with their weight in grams. name and brand only if printed on the visible part of the package. confidence: \
+states, with their weight in grams (or ml for drinks). If a serving is expressed as multiple countable items — for example \
+"20 g (4 units)", "30 g (3 cookies)", "40 g (2 slices)", or "Porción: 25 g (5 galletitas)" — ALWAYS include a \
+single-item entry first by dividing the serving weight by the count (e.g. {"label": "1 unit", "grams": 5}, \
+{"label": "1 cookie", "grams": 10}, {"label": "1 slice", "grams": 20}), followed by the stated serving \
+(e.g. {"label": "1 portion (4 units)", "grams": 20}). If the package also prints a whole-pack or single-container \
+weight, you may include that too. name and brand only if printed on the visible part of the package. confidence: \
 high when the table is sharp and complete, medium when some values were hard to read, low when much is unreadable or \
 this isn't a nutrition table (then explain in notes). Return only the JSON.`;
 

@@ -289,6 +289,24 @@ impl Meal {
         }
         t
     }
+
+    /// Total gram weight: `cooked_g` when set, else the sum of food items if all items are weighed.
+    pub fn weight_g(&self) -> Option<f64> {
+        if let Some(c) = self.cooked_g.filter(|v| *v > 0.0) {
+            return Some(c);
+        }
+        if self.items.is_empty() {
+            return None;
+        }
+        let mut sum = 0.0;
+        for item in &self.items {
+            match item {
+                Item::Food { g, .. } => sum += *g,
+                Item::Manual { .. } => return None,
+            }
+        }
+        (sum > 0.0).then_some(sum)
+    }
 }
 
 pub fn item_nutr(item: &Item, foods: &HashMap<String, Food>) -> Nutr {
@@ -511,14 +529,26 @@ impl Store {
     }
 
     /// Adds the built-in common foods once (and again when the list's version goes up), without
-    /// touching ones already there: edits and deletions stay.
+    /// touching edits or deletions; backfills any newly added default servings on untouched generic foods.
     fn add_generic_foods(&mut self) {
         if self.settings.generic_foods >= GENERIC_FOODS_VERSION {
             return;
         }
         let list: Vec<Food> = serde_json::from_str(GENERIC_FOODS).unwrap_or_default();
         for f in list {
-            self.foods.entry(f.id.clone()).or_insert(f);
+            match self.foods.get_mut(&f.id) {
+                Some(existing) if existing.source == Source::Generic && !f.servings.is_empty() => {
+                    for sv in f.servings {
+                        if !existing.servings.iter().any(|e| e.label.eq_ignore_ascii_case(&sv.label)) {
+                            existing.servings.push(sv);
+                        }
+                    }
+                }
+                Some(_) => {}
+                None => {
+                    self.foods.insert(f.id.clone(), f);
+                }
+            }
         }
         self.settings.generic_foods = GENERIC_FOODS_VERSION;
         self.save_foods();
@@ -722,8 +752,8 @@ impl Store {
 
 /// Common foods (fruit, vegetables, meat, dairy, staples), from tools/seed_foods.py.
 const GENERIC_FOODS: &str = include_str!("../assets/foods.json");
-/// Bump when assets/foods.json gains foods, so existing installs get them.
-const GENERIC_FOODS_VERSION: u32 = 1;
+/// Bump when assets/foods.json gains foods or servings, so existing installs get them.
+const GENERIC_FOODS_VERSION: u32 = 2;
 
 /// Just the settings (to pick the colour scheme before the window opens).
 pub fn load_settings(dir: &Path) -> Settings {
@@ -784,5 +814,17 @@ mod tests {
         };
         let back: Meal = serde_json::from_str(&serde_json::to_string(&m).unwrap()).unwrap();
         assert_eq!(back, m);
+    }
+
+    #[test]
+    fn generic_foods_all_have_servings() {
+        let list: Vec<Food> = serde_json::from_str(GENERIC_FOODS).expect("valid foods.json");
+        assert!(list.len() >= 200);
+        for f in &list {
+            assert!(!f.servings.is_empty(), "{} missing servings", f.id);
+            for sv in &f.servings {
+                assert!(!sv.label.is_empty() && sv.grams > 0.0, "bad serving on {}", f.id);
+            }
+        }
     }
 }
