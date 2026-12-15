@@ -1,0 +1,3991 @@
+[
+ {
+  "id": "g:banana",
+  "name": "Banana",
+  "aliases": [
+   "banana"
+  ],
+  "ml": false,
+  "kcal": 90,
+  "p": 1.1,
+  "c": 23.0,
+  "f": 0.3,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 120
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:apple",
+  "name": "Apple",
+  "aliases": [
+   "manzana"
+  ],
+  "ml": false,
+  "kcal": 52,
+  "p": 0.0,
+  "c": 14.0,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 180
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:orange",
+  "name": "Orange",
+  "aliases": [
+   "naranja"
+  ],
+  "ml": false,
+  "kcal": 47,
+  "p": 0.9,
+  "c": 11.8,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 130
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:mandarin",
+  "name": "Mandarin",
+  "aliases": [
+   "mandarina"
+  ],
+  "ml": false,
+  "kcal": 50,
+  "p": 0.7,
+  "c": 12.7,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 80
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:pear",
+  "name": "Pear",
+  "aliases": [
+   "pera"
+  ],
+  "ml": false,
+  "kcal": 55,
+  "p": 0.3,
+  "c": 13.9,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 180
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:peach",
+  "name": "Peach",
+  "aliases": [
+   "durazno"
+  ],
+  "ml": false,
+  "kcal": 39,
+  "p": 0.9,
+  "c": 9.5,
+  "f": 0.3,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:grapes",
+  "name": "Grapes",
+  "aliases": [
+   "uvas",
+   "uva"
+  ],
+  "ml": false,
+  "kcal": 70,
+  "p": 0.6,
+  "c": 17.6,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:strawberries",
+  "name": "Strawberries",
+  "aliases": [
+   "frutillas",
+   "fresas"
+  ],
+  "ml": false,
+  "kcal": 32,
+  "p": 0.7,
+  "c": 7.7,
+  "f": 0.3,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:watermelon",
+  "name": "Watermelon",
+  "aliases": [
+   "sandía"
+  ],
+  "ml": false,
+  "kcal": 33,
+  "p": 0.0,
+  "c": 7.1,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 280
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:melon",
+  "name": "Melon",
+  "aliases": [
+   "melón"
+  ],
+  "ml": false,
+  "kcal": 36,
+  "p": 0.5,
+  "c": 7.6,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:pineapple",
+  "name": "Pineapple",
+  "aliases": [
+   "ananá",
+   "piña"
+  ],
+  "ml": false,
+  "kcal": 54,
+  "p": 0.3,
+  "c": 12.9,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 85
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:mango",
+  "name": "Mango",
+  "aliases": [
+   "mango"
+  ],
+  "ml": false,
+  "kcal": 66,
+  "p": 0.3,
+  "c": 14.9,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 mango",
+    "grams": 200
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:kiwi",
+  "name": "Kiwi",
+  "aliases": [
+   "kiwi"
+  ],
+  "ml": false,
+  "kcal": 59,
+  "p": 1.1,
+  "c": 14.7,
+  "f": 0.6,
+  "servings": [
+   {
+    "label": "1 kiwi",
+    "grams": 75
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:lemon",
+  "name": "Lemon",
+  "aliases": [
+   "limón"
+  ],
+  "ml": false,
+  "kcal": 29,
+  "p": 1.1,
+  "c": 9.3,
+  "f": 0.3,
+  "servings": [
+   {
+    "label": "1 lemon",
+    "grams": 60
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:avocado",
+  "name": "Avocado",
+  "aliases": [
+   "palta",
+   "aguacate"
+  ],
+  "ml": false,
+  "kcal": 160,
+  "p": 2.0,
+  "c": 8.5,
+  "f": 14.7,
+  "servings": [
+   {
+    "label": "½ avocado",
+    "grams": 100
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:plum",
+  "name": "Plum",
+  "aliases": [
+   "ciruela"
+  ],
+  "ml": false,
+  "kcal": 46,
+  "p": 0.7,
+  "c": 12.6,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 plum",
+    "grams": 65
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:blueberries",
+  "name": "Blueberries",
+  "aliases": [
+   "arándanos"
+  ],
+  "ml": false,
+  "kcal": 54,
+  "p": 0.7,
+  "c": 11.0,
+  "f": 0.4,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cherries",
+  "name": "Cherries",
+  "aliases": [
+   "cerezas"
+  ],
+  "ml": false,
+  "kcal": 63,
+  "p": 1.1,
+  "c": 16.0,
+  "f": 0.2,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 140
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:grapefruit",
+  "name": "Grapefruit",
+  "aliases": [
+   "pomelo"
+  ],
+  "ml": false,
+  "kcal": 39,
+  "p": 0.0,
+  "c": 9.7,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "½ grapefruit",
+    "grams": 120
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:dates",
+  "name": "Dates",
+  "aliases": [
+   "dátiles"
+  ],
+  "ml": false,
+  "kcal": 285,
+  "p": 2.5,
+  "c": 73.5,
+  "f": 0.2,
+  "servings": [
+   {
+    "label": "1 date",
+    "grams": 8
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:raisins",
+  "name": "Raisins",
+  "aliases": [
+   "pasas de uva",
+   "pasas"
+  ],
+  "ml": false,
+  "kcal": 300,
+  "p": 2.5,
+  "c": 77.5,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 10
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:potato",
+  "name": "Potato",
+  "aliases": [
+   "papa",
+   "patata"
+  ],
+  "ml": false,
+  "kcal": 77,
+  "p": 2.0,
+  "c": 17.5,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 170
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:sweet-potato",
+  "name": "Sweet potato",
+  "aliases": [
+   "boniato",
+   "batata"
+  ],
+  "ml": false,
+  "kcal": 86,
+  "p": 1.5,
+  "c": 20.1,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:tomato",
+  "name": "Tomato",
+  "aliases": [
+   "tomate"
+  ],
+  "ml": false,
+  "kcal": 18,
+  "p": 0.9,
+  "c": 3.9,
+  "f": 0.2,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 120
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:lettuce",
+  "name": "Lettuce",
+  "aliases": [
+   "lechuga"
+  ],
+  "ml": false,
+  "kcal": 15,
+  "p": 1.2,
+  "c": 1.9,
+  "f": 0.2,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 50
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:carrot",
+  "name": "Carrot",
+  "aliases": [
+   "zanahoria"
+  ],
+  "ml": false,
+  "kcal": 38,
+  "p": 0.8,
+  "c": 7.8,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 60
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:onion",
+  "name": "Onion",
+  "aliases": [
+   "cebolla"
+  ],
+  "ml": false,
+  "kcal": 40,
+  "p": 1.1,
+  "c": 9.3,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 110
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:garlic",
+  "name": "Garlic",
+  "aliases": [
+   "ajo"
+  ],
+  "ml": false,
+  "kcal": 149,
+  "p": 6.4,
+  "c": 33.0,
+  "f": 0.5,
+  "servings": [
+   {
+    "label": "1 clove",
+    "grams": 4
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:bell-pepper",
+  "name": "Bell pepper",
+  "aliases": [
+   "morrón",
+   "pimiento"
+  ],
+  "ml": false,
+  "kcal": 29,
+  "p": 1.2,
+  "c": 5.9,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 120
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cucumber",
+  "name": "Cucumber",
+  "aliases": [
+   "pepino"
+  ],
+  "ml": false,
+  "kcal": 22,
+  "p": 0.7,
+  "c": 3.6,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 200
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:zucchini",
+  "name": "Zucchini",
+  "aliases": [
+   "zucchini",
+   "calabacín"
+  ],
+  "ml": false,
+  "kcal": 18,
+  "p": 1.2,
+  "c": 3.5,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 200
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:squash",
+  "name": "Butternut squash",
+  "aliases": [
+   "zapallo",
+   "calabaza"
+  ],
+  "ml": false,
+  "kcal": 53,
+  "p": 1.2,
+  "c": 11.8,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 140
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:broccoli",
+  "name": "Broccoli",
+  "aliases": [
+   "brócoli"
+  ],
+  "ml": false,
+  "kcal": 29,
+  "p": 2.9,
+  "c": 4.7,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 90
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cauliflower",
+  "name": "Cauliflower",
+  "aliases": [
+   "coliflor"
+  ],
+  "ml": false,
+  "kcal": 28,
+  "p": 2.4,
+  "c": 4.7,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 100
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:spinach",
+  "name": "Spinach",
+  "aliases": [
+   "espinaca"
+  ],
+  "ml": false,
+  "kcal": 26,
+  "p": 2.6,
+  "c": 3.5,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:chard",
+  "name": "Chard",
+  "aliases": [
+   "acelga"
+  ],
+  "ml": false,
+  "kcal": 11,
+  "p": 0.8,
+  "c": 1.1,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 36
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cabbage",
+  "name": "Cabbage",
+  "aliases": [
+   "repollo"
+  ],
+  "ml": false,
+  "kcal": 37,
+  "p": 1.6,
+  "c": 6.6,
+  "f": 0.4,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 90
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:corn",
+  "name": "Sweet corn",
+  "aliases": [
+   "choclo",
+   "maíz dulce"
+  ],
+  "ml": false,
+  "kcal": 80,
+  "p": 2.7,
+  "c": 14.9,
+  "f": 1.2,
+  "servings": [
+   {
+    "label": "1 ear",
+    "grams": 100
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:peas",
+  "name": "Green peas",
+  "aliases": [
+   "arvejas",
+   "guisantes"
+  ],
+  "ml": false,
+  "kcal": 81,
+  "p": 5.4,
+  "c": 14.1,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 145
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:green-beans",
+  "name": "Green beans",
+  "aliases": [
+   "chauchas",
+   "judías verdes"
+  ],
+  "ml": false,
+  "kcal": 29,
+  "p": 2.0,
+  "c": 7.1,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 100
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:eggplant",
+  "name": "Eggplant",
+  "aliases": [
+   "berenjena"
+  ],
+  "ml": false,
+  "kcal": 25,
+  "p": 1.0,
+  "c": 5.9,
+  "f": 0.2,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 300
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:mushrooms",
+  "name": "Mushrooms",
+  "aliases": [
+   "champiñones",
+   "hongos"
+  ],
+  "ml": false,
+  "kcal": 22,
+  "p": 2.4,
+  "c": 2.7,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 70
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:beetroot",
+  "name": "Beetroot",
+  "aliases": [
+   "remolacha"
+  ],
+  "ml": false,
+  "kcal": 50,
+  "p": 1.4,
+  "c": 9.8,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 80
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:celery",
+  "name": "Celery",
+  "aliases": [
+   "apio"
+  ],
+  "ml": false,
+  "kcal": 16,
+  "p": 0.8,
+  "c": 3.5,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 stalk",
+    "grams": 40
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:leek",
+  "name": "Leek",
+  "aliases": [
+   "puerro"
+  ],
+  "ml": false,
+  "kcal": 61,
+  "p": 1.5,
+  "c": 14.2,
+  "f": 0.3,
+  "servings": [
+   {
+    "label": "1 leek",
+    "grams": 90
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:asparagus",
+  "name": "Asparagus",
+  "aliases": [
+   "espárragos"
+  ],
+  "ml": false,
+  "kcal": 20,
+  "p": 2.2,
+  "c": 2.5,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "5 spears",
+    "grams": 80
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:arugula",
+  "name": "Arugula",
+  "aliases": [
+   "rúcula"
+  ],
+  "ml": false,
+  "kcal": 29,
+  "p": 2.6,
+  "c": 3.5,
+  "f": 0.7,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:chicken-breast",
+  "name": "Chicken breast, raw",
+  "aliases": [
+   "pechuga de pollo"
+  ],
+  "ml": false,
+  "kcal": 106,
+  "p": 21.0,
+  "c": 0.5,
+  "f": 1.8,
+  "servings": [
+   {
+    "label": "1 breast",
+    "grams": 200
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:chicken-breast-cooked",
+  "name": "Chicken breast, cooked",
+  "aliases": [
+   "pechuga de pollo cocida"
+  ],
+  "ml": false,
+  "kcal": 165,
+  "p": 31.0,
+  "c": 0,
+  "f": 3.6,
+  "servings": [
+   {
+    "label": "1 breast",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:chicken-thigh",
+  "name": "Chicken thigh, raw, skinless",
+  "aliases": [
+   "muslo de pollo"
+  ],
+  "ml": false,
+  "kcal": 121,
+  "p": 19.7,
+  "c": 0,
+  "f": 4.1,
+  "servings": [
+   {
+    "label": "1 thigh",
+    "grams": 100
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:chicken-roast",
+  "name": "Roast chicken, with skin",
+  "aliases": [
+   "pollo asado"
+  ],
+  "ml": false,
+  "kcal": 239,
+  "p": 27.3,
+  "c": 0,
+  "f": 13.6,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:beef-mince",
+  "name": "Beef mince 80/20, raw",
+  "aliases": [
+   "carne picada"
+  ],
+  "ml": false,
+  "kcal": 254,
+  "p": 17.2,
+  "c": 0,
+  "f": 20.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:beef-mince-lean",
+  "name": "Beef mince 90/10, raw",
+  "aliases": [
+   "carne picada magra"
+  ],
+  "ml": false,
+  "kcal": 176,
+  "p": 20.0,
+  "c": 0,
+  "f": 10.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:beef-lean",
+  "name": "Beef, lean steak, raw",
+  "aliases": [
+   "nalga",
+   "cuadril",
+   "bife"
+  ],
+  "ml": false,
+  "kcal": 135,
+  "p": 21.5,
+  "c": 0,
+  "f": 5.0,
+  "servings": [
+   {
+    "label": "1 steak",
+    "grams": 200
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:beef-ribs",
+  "name": "Beef short ribs, cooked",
+  "aliases": [
+   "asado de tira",
+   "asado"
+  ],
+  "ml": false,
+  "kcal": 390,
+  "p": 22.0,
+  "c": 0,
+  "f": 33.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:pork-loin",
+  "name": "Pork loin, raw",
+  "aliases": [
+   "lomo de cerdo",
+   "bondiola"
+  ],
+  "ml": false,
+  "kcal": 124,
+  "p": 19.6,
+  "c": 0.8,
+  "f": 4.4,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:ham",
+  "name": "Ham, cooked",
+  "aliases": [
+   "jamón cocido"
+  ],
+  "ml": false,
+  "kcal": 109,
+  "p": 18.0,
+  "c": 1.5,
+  "f": 3.0,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:egg",
+  "name": "Egg",
+  "aliases": [
+   "huevo"
+  ],
+  "ml": false,
+  "kcal": 140,
+  "p": 12.4,
+  "c": 0.0,
+  "f": 10.0,
+  "servings": [
+   {
+    "label": "1 egg",
+    "grams": 50
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:egg-white",
+  "name": "Egg white",
+  "aliases": [
+   "clara de huevo"
+  ],
+  "ml": false,
+  "kcal": 54,
+  "p": 10.9,
+  "c": 0.3,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 white",
+    "grams": 33
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:tuna-water",
+  "name": "Tuna in water, drained",
+  "aliases": [
+   "atún al natural"
+  ],
+  "ml": false,
+  "kcal": 102,
+  "p": 23.2,
+  "c": 0.0,
+  "f": 0.8,
+  "servings": [
+   {
+    "label": "1 can",
+    "grams": 120
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:tuna-oil",
+  "name": "Tuna in oil, drained",
+  "aliases": [
+   "atún en aceite"
+  ],
+  "ml": false,
+  "kcal": 198,
+  "p": 29.0,
+  "c": 0,
+  "f": 8.2,
+  "servings": [
+   {
+    "label": "1 can",
+    "grams": 120
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:salmon",
+  "name": "Salmon, raw",
+  "aliases": [
+   "salmón"
+  ],
+  "ml": false,
+  "kcal": 204,
+  "p": 20.5,
+  "c": 0.5,
+  "f": 13.0,
+  "servings": [
+   {
+    "label": "1 fillet",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:hake",
+  "name": "Hake, raw",
+  "aliases": [
+   "merluza"
+  ],
+  "ml": false,
+  "kcal": 75,
+  "p": 17.0,
+  "c": 0,
+  "f": 0.8,
+  "servings": [
+   {
+    "label": "1 fillet",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:sardines",
+  "name": "Sardines in oil",
+  "aliases": [
+   "sardinas"
+  ],
+  "ml": false,
+  "kcal": 213,
+  "p": 20.0,
+  "c": 0.0,
+  "f": 13.6,
+  "servings": [
+   {
+    "label": "1 can",
+    "grams": 90
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:shrimp",
+  "name": "Shrimp, raw",
+  "aliases": [
+   "camarones",
+   "langostinos"
+  ],
+  "ml": false,
+  "kcal": 85,
+  "p": 17.8,
+  "c": 0.0,
+  "f": 0.7,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:tofu",
+  "name": "Tofu, firm",
+  "aliases": [
+   "tofu"
+  ],
+  "ml": false,
+  "kcal": 144,
+  "p": 15.8,
+  "c": 2.8,
+  "f": 8.7,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:milk",
+  "name": "Milk, whole",
+  "aliases": [
+   "leche entera"
+  ],
+  "ml": true,
+  "kcal": 60,
+  "p": 3.3,
+  "c": 5.0,
+  "f": 3.2,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:milk-skim",
+  "name": "Milk, skimmed",
+  "aliases": [
+   "leche descremada"
+  ],
+  "ml": true,
+  "kcal": 35,
+  "p": 3.4,
+  "c": 5.0,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:yogurt",
+  "name": "Yogurt, plain",
+  "aliases": [
+   "yogur natural"
+  ],
+  "ml": false,
+  "kcal": 61,
+  "p": 3.5,
+  "c": 4.7,
+  "f": 3.3,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 200
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:greek-yogurt",
+  "name": "Greek yogurt, plain",
+  "aliases": [
+   "yogur griego"
+  ],
+  "ml": false,
+  "kcal": 97,
+  "p": 9.0,
+  "c": 3.9,
+  "f": 5.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 170
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:greek-yogurt-0",
+  "name": "Greek yogurt, 0% fat",
+  "aliases": [
+   "yogur griego descremado"
+  ],
+  "ml": false,
+  "kcal": 59,
+  "p": 10.2,
+  "c": 3.6,
+  "f": 0.4,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 170
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:mozzarella",
+  "name": "Mozzarella",
+  "aliases": [
+   "muzzarella",
+   "mozzarella"
+  ],
+  "ml": false,
+  "kcal": 286,
+  "p": 21.4,
+  "c": 2.2,
+  "f": 20.8,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 25
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:gouda",
+  "name": "Gouda / dambo cheese",
+  "aliases": [
+   "queso dambo",
+   "queso gouda"
+  ],
+  "ml": false,
+  "kcal": 354,
+  "p": 24.0,
+  "c": 0.1,
+  "f": 28.6,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:parmesan",
+  "name": "Parmesan",
+  "aliases": [
+   "queso parmesano",
+   "parmesano"
+  ],
+  "ml": false,
+  "kcal": 393,
+  "p": 32.1,
+  "c": 3.4,
+  "f": 27.9,
+  "servings": [
+   {
+    "label": "1 tbsp grated",
+    "grams": 5
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cream-cheese",
+  "name": "Cream cheese",
+  "aliases": [
+   "queso crema"
+  ],
+  "ml": false,
+  "kcal": 321,
+  "p": 7.0,
+  "c": 6.7,
+  "f": 30.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:ricotta",
+  "name": "Ricotta",
+  "aliases": [
+   "ricota"
+  ],
+  "ml": false,
+  "kcal": 174,
+  "p": 11.3,
+  "c": 3.0,
+  "f": 13.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:cottage",
+  "name": "Cottage cheese",
+  "aliases": [
+   "queso cottage"
+  ],
+  "ml": false,
+  "kcal": 92,
+  "p": 11.2,
+  "c": 4.4,
+  "f": 4.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:butter",
+  "name": "Butter",
+  "aliases": [
+   "manteca",
+   "mantequilla"
+  ],
+  "ml": false,
+  "kcal": 714,
+  "p": 0.0,
+  "c": 0.0,
+  "f": 78.6,
+  "servings": [
+   {
+    "label": "1 tsp",
+    "grams": 5
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cream",
+  "name": "Cream",
+  "aliases": [
+   "crema de leche",
+   "nata"
+  ],
+  "ml": false,
+  "kcal": 340,
+  "p": 2.8,
+  "c": 2.7,
+  "f": 36.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:whey",
+  "name": "Whey protein powder",
+  "aliases": [
+   "proteína whey",
+   "proteína en polvo"
+  ],
+  "ml": false,
+  "kcal": 382,
+  "p": 72.7,
+  "c": 10.2,
+  "f": 5.7,
+  "servings": [
+   {
+    "label": "1 scoop",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:lentils",
+  "name": "Lentils, dry",
+  "aliases": [
+   "lentejas"
+  ],
+  "ml": false,
+  "kcal": 352,
+  "p": 24.6,
+  "c": 63.0,
+  "f": 1.1,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:lentils-cooked",
+  "name": "Lentils, cooked",
+  "aliases": [
+   "lentejas cocidas"
+  ],
+  "ml": false,
+  "kcal": 116,
+  "p": 9.0,
+  "c": 20.0,
+  "f": 0.4,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 200
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:chickpeas",
+  "name": "Chickpeas, dry",
+  "aliases": [
+   "garbanzos"
+  ],
+  "ml": false,
+  "kcal": 378,
+  "p": 20.5,
+  "c": 63.0,
+  "f": 6.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:chickpeas-cooked",
+  "name": "Chickpeas, cooked",
+  "aliases": [
+   "garbanzos cocidos"
+  ],
+  "ml": false,
+  "kcal": 164,
+  "p": 8.9,
+  "c": 27.4,
+  "f": 2.6,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 165
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:black-beans",
+  "name": "Black beans, cooked",
+  "aliases": [
+   "porotos negros"
+  ],
+  "ml": false,
+  "kcal": 132,
+  "p": 8.9,
+  "c": 23.7,
+  "f": 0.5,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 170
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:rice",
+  "name": "White rice, dry",
+  "aliases": [
+   "arroz blanco",
+   "arroz"
+  ],
+  "ml": false,
+  "kcal": 350,
+  "p": 6.7,
+  "c": 77.8,
+  "f": 0.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:rice-cooked",
+  "name": "White rice, cooked",
+  "aliases": [
+   "arroz cocido"
+  ],
+  "ml": false,
+  "kcal": 130,
+  "p": 2.7,
+  "c": 28.2,
+  "f": 0.3,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 160
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:brown-rice-cooked",
+  "name": "Brown rice, cooked",
+  "aliases": [
+   "arroz integral cocido"
+  ],
+  "ml": false,
+  "kcal": 123,
+  "p": 2.7,
+  "c": 25.6,
+  "f": 1.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 195
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:pasta",
+  "name": "Pasta, dry",
+  "aliases": [
+   "fideos",
+   "pasta seca"
+  ],
+  "ml": false,
+  "kcal": 351,
+  "p": 12.0,
+  "c": 71.0,
+  "f": 1.5,
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 80
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:pasta-cooked",
+  "name": "Pasta, cooked",
+  "aliases": [
+   "fideos cocidos"
+  ],
+  "ml": false,
+  "kcal": 158,
+  "p": 5.8,
+  "c": 31.0,
+  "f": 0.9,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 140
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:oats",
+  "name": "Rolled oats",
+  "aliases": [
+   "avena"
+  ],
+  "ml": false,
+  "kcal": 375,
+  "p": 12.5,
+  "c": 66.2,
+  "f": 7.0,
+  "servings": [
+   {
+    "label": "½ cup",
+    "grams": 40
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:bread",
+  "name": "Bread, white",
+  "aliases": [
+   "pan blanco",
+   "pan flauta",
+   "pan"
+  ],
+  "ml": false,
+  "kcal": 253,
+  "p": 8.8,
+  "c": 49.0,
+  "f": 2.6,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:bread-wholemeal",
+  "name": "Bread, wholemeal",
+  "aliases": [
+   "pan integral"
+  ],
+  "ml": false,
+  "kcal": 252,
+  "p": 12.4,
+  "c": 43.0,
+  "f": 3.5,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:flour",
+  "name": "Wheat flour",
+  "aliases": [
+   "harina de trigo",
+   "harina"
+  ],
+  "ml": false,
+  "kcal": 349,
+  "p": 10.3,
+  "c": 72.6,
+  "f": 1.2,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:polenta",
+  "name": "Polenta, dry",
+  "aliases": [
+   "polenta"
+  ],
+  "ml": false,
+  "kcal": 350,
+  "p": 7.1,
+  "c": 74.0,
+  "f": 1.1,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:quinoa-cooked",
+  "name": "Quinoa, cooked",
+  "aliases": [
+   "quinoa cocida"
+  ],
+  "ml": false,
+  "kcal": 120,
+  "p": 4.4,
+  "c": 21.3,
+  "f": 1.9,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 185
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:couscous-cooked",
+  "name": "Couscous, cooked",
+  "aliases": [
+   "cuscús"
+  ],
+  "ml": false,
+  "kcal": 112,
+  "p": 3.8,
+  "c": 23.2,
+  "f": 0.2,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 160
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:corn-flakes",
+  "name": "Corn flakes",
+  "aliases": [
+   "copos de maíz"
+  ],
+  "ml": false,
+  "kcal": 378,
+  "p": 7.3,
+  "c": 84.0,
+  "f": 0.9,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:sugar",
+  "name": "Sugar",
+  "aliases": [
+   "azúcar"
+  ],
+  "ml": false,
+  "kcal": 398,
+  "p": 0.0,
+  "c": 100.0,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 tsp",
+    "grams": 4
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:honey",
+  "name": "Honey",
+  "aliases": [
+   "miel"
+  ],
+  "ml": false,
+  "kcal": 322,
+  "p": 0.0,
+  "c": 80.0,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 21
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:dulce-de-leche",
+  "name": "Dulce de leche",
+  "aliases": [
+   "dulce de leche"
+  ],
+  "ml": false,
+  "kcal": 313,
+  "p": 5.9,
+  "c": 55.0,
+  "f": 7.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:olive-oil",
+  "name": "Olive oil",
+  "aliases": [
+   "aceite de oliva"
+  ],
+  "ml": false,
+  "kcal": 884,
+  "p": 0,
+  "c": 0,
+  "f": 100.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 14
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:sunflower-oil",
+  "name": "Sunflower oil",
+  "aliases": [
+   "aceite de girasol"
+  ],
+  "ml": false,
+  "kcal": 884,
+  "p": 0,
+  "c": 0,
+  "f": 100.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 14
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:peanut-butter",
+  "name": "Peanut butter",
+  "aliases": [
+   "mantequilla de maní",
+   "pasta de maní"
+  ],
+  "ml": false,
+  "kcal": 600,
+  "p": 25.7,
+  "c": 17.9,
+  "f": 49.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:peanuts",
+  "name": "Peanuts",
+  "aliases": [
+   "maní"
+  ],
+  "ml": false,
+  "kcal": 571,
+  "p": 25.0,
+  "c": 20.0,
+  "f": 46.5,
+  "servings": [
+   {
+    "label": "1 handful",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:almonds",
+  "name": "Almonds",
+  "aliases": [
+   "almendras"
+  ],
+  "ml": false,
+  "kcal": 600,
+  "p": 21.2,
+  "c": 20.0,
+  "f": 50.0,
+  "servings": [
+   {
+    "label": "1 handful",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:walnuts",
+  "name": "Walnuts",
+  "aliases": [
+   "nueces"
+  ],
+  "ml": false,
+  "kcal": 667,
+  "p": 14.7,
+  "c": 13.0,
+  "f": 65.7,
+  "servings": [
+   {
+    "label": "1 handful",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cashews",
+  "name": "Cashews",
+  "aliases": [
+   "castañas de cajú",
+   "anacardos"
+  ],
+  "ml": false,
+  "kcal": 567,
+  "p": 16.7,
+  "c": 30.0,
+  "f": 46.4,
+  "servings": [
+   {
+    "label": "1 handful",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:chia",
+  "name": "Chia seeds",
+  "aliases": [
+   "semillas de chía",
+   "chía"
+  ],
+  "ml": false,
+  "kcal": 490,
+  "p": 19.2,
+  "c": 40.0,
+  "f": 32.1,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 12
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:mayonnaise",
+  "name": "Mayonnaise",
+  "aliases": [
+   "mayonesa"
+  ],
+  "ml": false,
+  "kcal": 660,
+  "p": 0.1,
+  "c": 1.9,
+  "f": 71.4,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 14
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:dark-chocolate",
+  "name": "Dark chocolate 70%",
+  "aliases": [
+   "chocolate amargo"
+  ],
+  "ml": false,
+  "kcal": 552,
+  "p": 7.8,
+  "c": 41.0,
+  "f": 40.0,
+  "servings": [
+   {
+    "label": "1 square",
+    "grams": 10
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:orange-juice",
+  "name": "Orange juice",
+  "aliases": [
+   "jugo de naranja"
+  ],
+  "ml": true,
+  "kcal": 46,
+  "p": 0.8,
+  "c": 10.9,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cola",
+  "name": "Cola",
+  "aliases": [
+   "refresco cola",
+   "cola"
+  ],
+  "ml": true,
+  "kcal": 42,
+  "p": 0.0,
+  "c": 11.2,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 can",
+    "grams": 354
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:beer",
+  "name": "Beer",
+  "aliases": [
+   "cerveza"
+  ],
+  "ml": true,
+  "kcal": 40,
+  "p": 0.3,
+  "c": 3.2,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 can",
+    "grams": 355
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:wine",
+  "name": "Red wine",
+  "aliases": [
+   "vino tinto"
+  ],
+  "ml": true,
+  "kcal": 85,
+  "p": 0.1,
+  "c": 2.6,
+  "f": 0,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:fig",
+  "name": "Fig",
+  "aliases": [
+   "higo"
+  ],
+  "ml": false,
+  "kcal": 74,
+  "p": 0.8,
+  "c": 19.2,
+  "f": 0.3,
+  "servings": [
+   {
+    "label": "1 fig",
+    "grams": 50
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:pomegranate",
+  "name": "Pomegranate",
+  "aliases": [
+   "granada"
+  ],
+  "ml": false,
+  "kcal": 83,
+  "p": 1.7,
+  "c": 18.7,
+  "f": 1.2,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:papaya",
+  "name": "Papaya",
+  "aliases": [
+   "papaya",
+   "mamón"
+  ],
+  "ml": false,
+  "kcal": 43,
+  "p": 0.5,
+  "c": 10.8,
+  "f": 0.3,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 145
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:passion-fruit",
+  "name": "Passion fruit",
+  "aliases": [
+   "maracuyá",
+   "mburucuyá"
+  ],
+  "ml": false,
+  "kcal": 97,
+  "p": 2.2,
+  "c": 23.4,
+  "f": 0.7,
+  "servings": [
+   {
+    "label": "1 fruit",
+    "grams": 18
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:apricot",
+  "name": "Apricot",
+  "aliases": [
+   "damasco",
+   "albaricoque"
+  ],
+  "ml": false,
+  "kcal": 48,
+  "p": 1.4,
+  "c": 11.1,
+  "f": 0.4,
+  "servings": [
+   {
+    "label": "1 apricot",
+    "grams": 35
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:nectarine",
+  "name": "Nectarine",
+  "aliases": [
+   "pelón",
+   "nectarina"
+  ],
+  "ml": false,
+  "kcal": 44,
+  "p": 1.1,
+  "c": 10.7,
+  "f": 0.3,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 140
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:raspberries",
+  "name": "Raspberries",
+  "aliases": [
+   "frambuesas"
+  ],
+  "ml": false,
+  "kcal": 56,
+  "p": 1.2,
+  "c": 12.1,
+  "f": 0.7,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 125
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:coconut",
+  "name": "Coconut flesh",
+  "aliases": [
+   "coco"
+  ],
+  "ml": false,
+  "kcal": 354,
+  "p": 3.3,
+  "c": 15.2,
+  "f": 33.5,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:prunes",
+  "name": "Prunes",
+  "aliases": [
+   "ciruelas pasas"
+  ],
+  "ml": false,
+  "kcal": 250,
+  "p": 2.5,
+  "c": 61.5,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 prune",
+    "grams": 10
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:dried-apricots",
+  "name": "Dried apricots",
+  "aliases": [
+   "orejones"
+  ],
+  "ml": false,
+  "kcal": 250,
+  "p": 2.5,
+  "c": 62.5,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 piece",
+    "grams": 8
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:lime",
+  "name": "Lime",
+  "aliases": [
+   "lima"
+  ],
+  "ml": false,
+  "kcal": 30,
+  "p": 0.7,
+  "c": 10.5,
+  "f": 0.2,
+  "servings": [
+   {
+    "label": "1 lime",
+    "grams": 45
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:quince",
+  "name": "Quince",
+  "aliases": [
+   "membrillo"
+  ],
+  "ml": false,
+  "kcal": 57,
+  "p": 0.4,
+  "c": 15.3,
+  "f": 0.1,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:quince-paste",
+  "name": "Quince paste",
+  "aliases": [
+   "dulce de membrillo"
+  ],
+  "ml": false,
+  "kcal": 260,
+  "p": 0.0,
+  "c": 64.6,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:olives",
+  "name": "Olives, green",
+  "aliases": [
+   "aceitunas"
+  ],
+  "ml": false,
+  "kcal": 152,
+  "p": 1.0,
+  "c": 1.7,
+  "f": 15.0,
+  "servings": [
+   {
+    "label": "5 olives",
+    "grams": 15
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:kale",
+  "name": "Kale",
+  "aliases": [
+   "kale",
+   "col rizada"
+  ],
+  "ml": false,
+  "kcal": 47,
+  "p": 4.1,
+  "c": 8.2,
+  "f": 1.1,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:brussels-sprouts",
+  "name": "Brussels sprouts",
+  "aliases": [
+   "repollitos de bruselas",
+   "coles de bruselas"
+  ],
+  "ml": false,
+  "kcal": 43,
+  "p": 3.5,
+  "c": 9.4,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 90
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:artichoke",
+  "name": "Artichoke",
+  "aliases": [
+   "alcaucil",
+   "alcachofa"
+  ],
+  "ml": false,
+  "kcal": 50,
+  "p": 1.9,
+  "c": 6.0,
+  "f": 0.5,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 120
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:radish",
+  "name": "Radish",
+  "aliases": [
+   "rabanito",
+   "rábano"
+  ],
+  "ml": false,
+  "kcal": 17,
+  "p": 0.7,
+  "c": 4.6,
+  "f": 0.2,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:red-cabbage",
+  "name": "Red cabbage",
+  "aliases": [
+   "repollo colorado",
+   "col lombarda"
+  ],
+  "ml": false,
+  "kcal": 31,
+  "p": 1.4,
+  "c": 7.4,
+  "f": 0.2,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 90
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:spring-onion",
+  "name": "Spring onion",
+  "aliases": [
+   "cebolla de verdeo",
+   "cebolleta"
+  ],
+  "ml": false,
+  "kcal": 32,
+  "p": 1.8,
+  "c": 7.3,
+  "f": 0.2,
+  "servings": [
+   {
+    "label": "1 stalk",
+    "grams": 15
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:parsley",
+  "name": "Parsley",
+  "aliases": [
+   "perejil"
+  ],
+  "ml": false,
+  "kcal": 36,
+  "p": 3.0,
+  "c": 6.3,
+  "f": 0.8,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 4
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:ginger",
+  "name": "Ginger",
+  "aliases": [
+   "jengibre"
+  ],
+  "ml": false,
+  "kcal": 80,
+  "p": 1.8,
+  "c": 17.8,
+  "f": 0.8,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:cassava",
+  "name": "Cassava",
+  "aliases": [
+   "mandioca",
+   "yuca"
+  ],
+  "ml": false,
+  "kcal": 160,
+  "p": 1.4,
+  "c": 38.1,
+  "f": 0.3,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:potato-boiled",
+  "name": "Potato, boiled",
+  "aliases": [
+   "papa hervida"
+  ],
+  "ml": false,
+  "kcal": 74,
+  "p": 2.0,
+  "c": 17.6,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:mashed-potato",
+  "name": "Mashed potato",
+  "aliases": [
+   "puré de papas"
+  ],
+  "ml": false,
+  "kcal": 120,
+  "p": 2.1,
+  "c": 15.7,
+  "f": 3.1,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 210
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:fries",
+  "name": "French fries",
+  "aliases": [
+   "papas fritas"
+  ],
+  "ml": false,
+  "kcal": 312,
+  "p": 3.4,
+  "c": 41.0,
+  "f": 15.0,
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 120
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:sweet-potato-baked",
+  "name": "Sweet potato, baked",
+  "aliases": [
+   "boniato al horno"
+  ],
+  "ml": false,
+  "kcal": 86,
+  "p": 1.5,
+  "c": 20.1,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 medium",
+    "grams": 130
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:crushed-tomatoes",
+  "name": "Crushed tomatoes, canned",
+  "aliases": [
+   "tomate triturado",
+   "pulpa de tomate"
+  ],
+  "ml": false,
+  "kcal": 33,
+  "p": 1.6,
+  "c": 6.6,
+  "f": 0.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:tomato-sauce",
+  "name": "Tomato sauce",
+  "aliases": [
+   "salsa de tomate"
+  ],
+  "ml": false,
+  "kcal": 50,
+  "p": 1.6,
+  "c": 8.0,
+  "f": 1.5,
+  "servings": [
+   {
+    "label": "½ cup",
+    "grams": 125
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:ketchup",
+  "name": "Ketchup",
+  "aliases": [
+   "kétchup"
+  ],
+  "ml": false,
+  "kcal": 101,
+  "p": 1.0,
+  "c": 27.0,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:mustard",
+  "name": "Mustard",
+  "aliases": [
+   "mostaza"
+  ],
+  "ml": false,
+  "kcal": 66,
+  "p": 4.4,
+  "c": 5.8,
+  "f": 4.0,
+  "servings": [
+   {
+    "label": "1 tsp",
+    "grams": 5
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:soy-sauce",
+  "name": "Soy sauce",
+  "aliases": [
+   "salsa de soja"
+  ],
+  "ml": false,
+  "kcal": 67,
+  "p": 6.7,
+  "c": 6.7,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:turkey-breast",
+  "name": "Turkey breast, raw",
+  "aliases": [
+   "pechuga de pavo"
+  ],
+  "ml": false,
+  "kcal": 100,
+  "p": 19.6,
+  "c": 1.7,
+  "f": 1.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:turkey-slices",
+  "name": "Turkey breast slices",
+  "aliases": [
+   "fiambre de pavo"
+  ],
+  "ml": false,
+  "kcal": 106,
+  "p": 19.8,
+  "c": 1.8,
+  "f": 1.5,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:bacon",
+  "name": "Bacon",
+  "aliases": [
+   "panceta",
+   "tocino"
+  ],
+  "ml": false,
+  "kcal": 458,
+  "p": 11.6,
+  "c": 0.7,
+  "f": 45.0,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 15
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:chorizo",
+  "name": "Chorizo",
+  "aliases": [
+   "chorizo"
+  ],
+  "ml": false,
+  "kcal": 320,
+  "p": 15.0,
+  "c": 1.5,
+  "f": 28.0,
+  "servings": [
+   {
+    "label": "1 chorizo",
+    "grams": 100
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:morcilla",
+  "name": "Blood sausage",
+  "aliases": [
+   "morcilla"
+  ],
+  "ml": false,
+  "kcal": 379,
+  "p": 14.6,
+  "c": 1.3,
+  "f": 34.5,
+  "servings": [
+   {
+    "label": "1 morcilla",
+    "grams": 100
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:salami",
+  "name": "Salami",
+  "aliases": [
+   "salame"
+  ],
+  "ml": false,
+  "kcal": 366,
+  "p": 24.0,
+  "c": 0.9,
+  "f": 30.0,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 10
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:frankfurter",
+  "name": "Frankfurter",
+  "aliases": [
+   "pancho",
+   "salchicha"
+  ],
+  "ml": false,
+  "kcal": 255,
+  "p": 13.0,
+  "c": 2.2,
+  "f": 21.0,
+  "servings": [
+   {
+    "label": "1 sausage",
+    "grams": 50
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:beef-liver",
+  "name": "Beef liver, raw",
+  "aliases": [
+   "hígado"
+  ],
+  "ml": false,
+  "kcal": 135,
+  "p": 20.4,
+  "c": 3.6,
+  "f": 3.8,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:lamb",
+  "name": "Lamb, raw",
+  "aliases": [
+   "cordero"
+  ],
+  "ml": false,
+  "kcal": 230,
+  "p": 18.0,
+  "c": 0,
+  "f": 17.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:pork-ribs",
+  "name": "Pork ribs, raw",
+  "aliases": [
+   "costilla de cerdo"
+  ],
+  "ml": false,
+  "kcal": 277,
+  "p": 15.5,
+  "c": 0,
+  "f": 23.4,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:chicken-wings",
+  "name": "Chicken wings, raw",
+  "aliases": [
+   "alitas de pollo"
+  ],
+  "ml": false,
+  "kcal": 188,
+  "p": 17.6,
+  "c": 0.0,
+  "f": 12.5,
+  "servings": [
+   {
+    "label": "1 wing",
+    "grams": 35
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:chicken-drumstick",
+  "name": "Chicken drumstick, raw",
+  "aliases": [
+   "pata de pollo"
+  ],
+  "ml": false,
+  "kcal": 152,
+  "p": 17.9,
+  "c": 0.0,
+  "f": 8.9,
+  "servings": [
+   {
+    "label": "1 drumstick",
+    "grams": 110
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:beef-steak-cooked",
+  "name": "Beef steak, grilled",
+  "aliases": [
+   "bife a la plancha",
+   "carne asada"
+  ],
+  "ml": false,
+  "kcal": 205,
+  "p": 29.0,
+  "c": 0,
+  "f": 9.5,
+  "servings": [
+   {
+    "label": "1 steak",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:beef-mince-cooked",
+  "name": "Beef mince, cooked",
+  "aliases": [
+   "carne picada cocida"
+  ],
+  "ml": false,
+  "kcal": 272,
+  "p": 26.0,
+  "c": 0,
+  "f": 18.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:milanesa",
+  "name": "Beef milanesa, fried",
+  "aliases": [
+   "milanesa"
+  ],
+  "ml": false,
+  "kcal": 260,
+  "p": 18.0,
+  "c": 14.0,
+  "f": 15.0,
+  "servings": [
+   {
+    "label": "1 milanesa",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:salmon-cooked",
+  "name": "Salmon, cooked",
+  "aliases": [
+   "salmón cocido"
+  ],
+  "ml": false,
+  "kcal": 205,
+  "p": 20.3,
+  "c": 0.0,
+  "f": 13.4,
+  "servings": [
+   {
+    "label": "1 fillet",
+    "grams": 140
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cod",
+  "name": "Cod, raw",
+  "aliases": [
+   "bacalao"
+  ],
+  "ml": false,
+  "kcal": 80,
+  "p": 17.6,
+  "c": 0.0,
+  "f": 0.9,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:tilapia",
+  "name": "Tilapia, raw",
+  "aliases": [
+   "tilapia"
+  ],
+  "ml": false,
+  "kcal": 97,
+  "p": 19.1,
+  "c": 0.0,
+  "f": 1.8,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:squid",
+  "name": "Squid, raw",
+  "aliases": [
+   "calamar"
+  ],
+  "ml": false,
+  "kcal": 92,
+  "p": 15.6,
+  "c": 3.1,
+  "f": 1.4,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:mussels",
+  "name": "Mussels",
+  "aliases": [
+   "mejillones"
+  ],
+  "ml": false,
+  "kcal": 86,
+  "p": 11.9,
+  "c": 3.7,
+  "f": 2.2,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:fried-egg",
+  "name": "Fried egg",
+  "aliases": [
+   "huevo frito"
+  ],
+  "ml": false,
+  "kcal": 196,
+  "p": 13.6,
+  "c": 0.8,
+  "f": 14.8,
+  "servings": [
+   {
+    "label": "1 egg",
+    "grams": 46
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:tempeh",
+  "name": "Tempeh",
+  "aliases": [
+   "tempeh"
+  ],
+  "ml": false,
+  "kcal": 183,
+  "p": 20.0,
+  "c": 5.2,
+  "f": 8.7,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:milk-semi",
+  "name": "Milk, semi-skimmed",
+  "aliases": [
+   "leche semidescremada"
+  ],
+  "ml": true,
+  "kcal": 46,
+  "p": 3.3,
+  "c": 4.8,
+  "f": 1.5,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:drinking-yogurt",
+  "name": "Drinking yogurt",
+  "aliases": [
+   "yogur bebible"
+  ],
+  "ml": true,
+  "kcal": 84,
+  "p": 2.8,
+  "c": 11.7,
+  "f": 2.9,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 200
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:provolone",
+  "name": "Provolone",
+  "aliases": [
+   "provolone"
+  ],
+  "ml": false,
+  "kcal": 353,
+  "p": 25.0,
+  "c": 0.0,
+  "f": 26.3,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:queso-colonia",
+  "name": "Queso colonia",
+  "aliases": [
+   "queso colonia"
+  ],
+  "ml": false,
+  "kcal": 380,
+  "p": 27.0,
+  "c": 1.0,
+  "f": 30.0,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cheddar",
+  "name": "Cheddar",
+  "aliases": [
+   "cheddar"
+  ],
+  "ml": false,
+  "kcal": 394,
+  "p": 24.8,
+  "c": 0.5,
+  "f": 32.0,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:feta",
+  "name": "Feta",
+  "aliases": [
+   "queso feta"
+  ],
+  "ml": false,
+  "kcal": 276,
+  "p": 16.5,
+  "c": 0.7,
+  "f": 23.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:condensed-milk",
+  "name": "Condensed milk",
+  "aliases": [
+   "leche condensada"
+  ],
+  "ml": false,
+  "kcal": 325,
+  "p": 7.4,
+  "c": 56.4,
+  "f": 8.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:ice-cream",
+  "name": "Ice cream, vanilla",
+  "aliases": [
+   "helado de vainilla",
+   "helado"
+  ],
+  "ml": false,
+  "kcal": 231,
+  "p": 3.3,
+  "c": 28.1,
+  "f": 12.0,
+  "servings": [
+   {
+    "label": "1 scoop",
+    "grams": 65
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:rice-cakes",
+  "name": "Rice cakes",
+  "aliases": [
+   "galletas de arroz"
+  ],
+  "ml": false,
+  "kcal": 380,
+  "p": 8.0,
+  "c": 77.3,
+  "f": 2.5,
+  "servings": [
+   {
+    "label": "1 cake",
+    "grams": 9
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:crackers",
+  "name": "Water crackers",
+  "aliases": [
+   "galletas de agua"
+  ],
+  "ml": false,
+  "kcal": 430,
+  "p": 10.0,
+  "c": 72.0,
+  "f": 10.0,
+  "servings": [
+   {
+    "label": "1 cracker",
+    "grams": 7
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:croissant",
+  "name": "Croissant",
+  "aliases": [
+   "medialuna",
+   "croissant"
+  ],
+  "ml": false,
+  "kcal": 380,
+  "p": 7.8,
+  "c": 43.8,
+  "f": 18.9,
+  "servings": [
+   {
+    "label": "1 croissant",
+    "grams": 55
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:burger-bun",
+  "name": "Hamburger bun",
+  "aliases": [
+   "pan de hamburguesa"
+  ],
+  "ml": false,
+  "kcal": 275,
+  "p": 8.9,
+  "c": 50.0,
+  "f": 3.6,
+  "servings": [
+   {
+    "label": "1 bun",
+    "grams": 50
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:tortilla",
+  "name": "Flour tortilla",
+  "aliases": [
+   "tortilla de trigo"
+  ],
+  "ml": false,
+  "kcal": 293,
+  "p": 7.9,
+  "c": 48.1,
+  "f": 7.7,
+  "servings": [
+   {
+    "label": "1 tortilla",
+    "grams": 45
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:pizza",
+  "name": "Pizza, cheese",
+  "aliases": [
+   "pizza"
+  ],
+  "ml": false,
+  "kcal": 237,
+  "p": 10.4,
+  "c": 26.1,
+  "f": 9.7,
+  "servings": [
+   {
+    "label": "1 slice",
+    "grams": 110
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:empanada",
+  "name": "Beef empanada",
+  "aliases": [
+   "empanada de carne"
+  ],
+  "ml": false,
+  "kcal": 290,
+  "p": 11.0,
+  "c": 27.0,
+  "f": 15.0,
+  "servings": [
+   {
+    "label": "1 empanada",
+    "grams": 110
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:gnocchi",
+  "name": "Gnocchi, cooked",
+  "aliases": [
+   "ñoquis"
+  ],
+  "ml": false,
+  "kcal": 156,
+  "p": 4.2,
+  "c": 33.3,
+  "f": 0.5,
+  "servings": [
+   {
+    "label": "1 portion",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:granola",
+  "name": "Granola",
+  "aliases": [
+   "granola"
+  ],
+  "ml": false,
+  "kcal": 448,
+  "p": 10.5,
+  "c": 60.5,
+  "f": 17.2,
+  "servings": [
+   {
+    "label": "½ cup",
+    "grams": 50
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:porridge",
+  "name": "Porridge, with water",
+  "aliases": [
+   "avena cocida",
+   "porridge"
+  ],
+  "ml": false,
+  "kcal": 71,
+  "p": 2.5,
+  "c": 12.0,
+  "f": 1.5,
+  "servings": [
+   {
+    "label": "1 bowl",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:popcorn",
+  "name": "Popcorn",
+  "aliases": [
+   "pop",
+   "palomitas de maíz"
+  ],
+  "ml": false,
+  "kcal": 387,
+  "p": 13.0,
+  "c": 78.0,
+  "f": 4.5,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 8
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cornstarch",
+  "name": "Cornstarch",
+  "aliases": [
+   "maicena",
+   "almidón de maíz"
+  ],
+  "ml": false,
+  "kcal": 356,
+  "p": 0.0,
+  "c": 87.5,
+  "f": 0.0,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:breadcrumbs",
+  "name": "Breadcrumbs",
+  "aliases": [
+   "pan rallado"
+  ],
+  "ml": false,
+  "kcal": 395,
+  "p": 13.0,
+  "c": 72.0,
+  "f": 5.3,
+  "servings": [],
+  "source": "generic"
+ },
+ {
+  "id": "g:jam",
+  "name": "Jam",
+  "aliases": [
+   "mermelada"
+  ],
+  "ml": false,
+  "kcal": 278,
+  "p": 0.4,
+  "c": 69.0,
+  "f": 0.1,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 20
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cocoa",
+  "name": "Cocoa powder",
+  "aliases": [
+   "cacao en polvo"
+  ],
+  "ml": false,
+  "kcal": 228,
+  "p": 19.6,
+  "c": 57.9,
+  "f": 13.7,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 5
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:milk-chocolate",
+  "name": "Milk chocolate",
+  "aliases": [
+   "chocolate con leche"
+  ],
+  "ml": false,
+  "kcal": 530,
+  "p": 6.8,
+  "c": 55.0,
+  "f": 30.4,
+  "servings": [
+   {
+    "label": "1 square",
+    "grams": 10
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cookies",
+  "name": "Sweet biscuits",
+  "aliases": [
+   "galletitas dulces"
+  ],
+  "ml": false,
+  "kcal": 470,
+  "p": 6.0,
+  "c": 68.0,
+  "f": 19.0,
+  "servings": [
+   {
+    "label": "1 biscuit",
+    "grams": 10
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:alfajor",
+  "name": "Alfajor",
+  "aliases": [
+   "alfajor"
+  ],
+  "ml": false,
+  "kcal": 391,
+  "p": 5.8,
+  "c": 57.5,
+  "f": 14.1,
+  "servings": [
+   {
+    "label": "1 alfajor",
+    "grams": 50
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:potato-chips",
+  "name": "Potato chips",
+  "aliases": [
+   "papas chips"
+  ],
+  "ml": false,
+  "kcal": 536,
+  "p": 7.1,
+  "c": 53.6,
+  "f": 35.0,
+  "servings": [
+   {
+    "label": "1 bag",
+    "grams": 45
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:kidney-beans",
+  "name": "Kidney beans, cooked",
+  "aliases": [
+   "porotos rojos"
+  ],
+  "ml": false,
+  "kcal": 127,
+  "p": 8.7,
+  "c": 22.8,
+  "f": 0.5,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 177
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:white-beans",
+  "name": "White beans, cooked",
+  "aliases": [
+   "porotos blancos",
+   "porotos manteca"
+  ],
+  "ml": false,
+  "kcal": 139,
+  "p": 9.7,
+  "c": 25.1,
+  "f": 0.4,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 180
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:hummus",
+  "name": "Hummus",
+  "aliases": [
+   "hummus"
+  ],
+  "ml": false,
+  "kcal": 166,
+  "p": 7.9,
+  "c": 14.3,
+  "f": 9.6,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:sunflower-seeds",
+  "name": "Sunflower seeds",
+  "aliases": [
+   "semillas de girasol"
+  ],
+  "ml": false,
+  "kcal": 600,
+  "p": 21.0,
+  "c": 17.0,
+  "f": 50.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 9
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:pumpkin-seeds",
+  "name": "Pumpkin seeds",
+  "aliases": [
+   "semillas de zapallo",
+   "semillas de calabaza"
+  ],
+  "ml": false,
+  "kcal": 567,
+  "p": 28.8,
+  "c": 11.5,
+  "f": 46.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 9
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:flaxseed",
+  "name": "Flaxseed",
+  "aliases": [
+   "semillas de lino",
+   "linaza"
+  ],
+  "ml": false,
+  "kcal": 525,
+  "p": 18.3,
+  "c": 13.0,
+  "f": 42.0,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 10
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:sesame",
+  "name": "Sesame seeds",
+  "aliases": [
+   "semillas de sésamo"
+  ],
+  "ml": false,
+  "kcal": 620,
+  "p": 20.0,
+  "c": 3.1,
+  "f": 53.6,
+  "servings": [
+   {
+    "label": "1 tbsp",
+    "grams": 9
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:hazelnuts",
+  "name": "Hazelnuts",
+  "aliases": [
+   "avellanas"
+  ],
+  "ml": false,
+  "kcal": 653,
+  "p": 14.1,
+  "c": 15.3,
+  "f": 62.1,
+  "servings": [
+   {
+    "label": "1 handful",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:pistachios",
+  "name": "Pistachios",
+  "aliases": [
+   "pistachos"
+  ],
+  "ml": false,
+  "kcal": 571,
+  "p": 21.4,
+  "c": 26.7,
+  "f": 46.4,
+  "servings": [
+   {
+    "label": "1 handful",
+    "grams": 30
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:brazil-nuts",
+  "name": "Brazil nuts",
+  "aliases": [
+   "castañas de pará",
+   "nueces de brasil"
+  ],
+  "ml": false,
+  "kcal": 682,
+  "p": 14.3,
+  "c": 10.7,
+  "f": 67.9,
+  "servings": [
+   {
+    "label": "1 nut",
+    "grams": 5
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:apple-juice",
+  "name": "Apple juice",
+  "aliases": [
+   "jugo de manzana"
+  ],
+  "ml": true,
+  "kcal": 47,
+  "p": 0.0,
+  "c": 11.7,
+  "f": 0.0,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:cola-zero",
+  "name": "Cola, zero sugar",
+  "aliases": [
+   "cola zero",
+   "refresco light"
+  ],
+  "ml": true,
+  "kcal": 0,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "servings": [
+   {
+    "label": "1 can",
+    "grams": 354
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:coffee",
+  "name": "Coffee, black",
+  "aliases": [
+   "café"
+  ],
+  "ml": true,
+  "kcal": 2,
+  "p": 0.1,
+  "c": 0,
+  "f": 0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 240
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:tea",
+  "name": "Tea",
+  "aliases": [
+   "té"
+  ],
+  "ml": true,
+  "kcal": 1,
+  "p": 0,
+  "c": 0.3,
+  "f": 0,
+  "servings": [
+   {
+    "label": "1 cup",
+    "grams": 240
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:white-wine",
+  "name": "White wine",
+  "aliases": [
+   "vino blanco"
+  ],
+  "ml": true,
+  "kcal": 82,
+  "p": 0.1,
+  "c": 2.6,
+  "f": 0,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 150
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:whisky",
+  "name": "Whisky",
+  "aliases": [
+   "whisky"
+  ],
+  "ml": true,
+  "kcal": 250,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "servings": [
+   {
+    "label": "1 shot",
+    "grams": 40
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:vodka",
+  "name": "Vodka",
+  "aliases": [
+   "vodka"
+  ],
+  "ml": true,
+  "kcal": 231,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "servings": [
+   {
+    "label": "1 shot",
+    "grams": 40
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:almond-milk",
+  "name": "Almond milk, unsweetened",
+  "aliases": [
+   "leche de almendras"
+  ],
+  "ml": true,
+  "kcal": 15,
+  "p": 0.5,
+  "c": 0.3,
+  "f": 1.1,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:soy-milk",
+  "name": "Soy milk",
+  "aliases": [
+   "leche de soja"
+  ],
+  "ml": true,
+  "kcal": 45,
+  "p": 3.0,
+  "c": 3.8,
+  "f": 1.8,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ },
+ {
+  "id": "g:oat-milk",
+  "name": "Oat milk",
+  "aliases": [
+   "leche de avena",
+   "bebida de avena"
+  ],
+  "ml": true,
+  "kcal": 49,
+  "p": 0.8,
+  "c": 7.1,
+  "f": 1.9,
+  "servings": [
+   {
+    "label": "1 glass",
+    "grams": 250
+   }
+  ],
+  "source": "generic"
+ }
+]

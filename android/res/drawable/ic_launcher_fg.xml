@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher mark ("One cut"): an L sliced by one straight line, scaled into the adaptive icon's safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.78" android:scaleY="0.78" android:pivotX="54" android:pivotY="54" android:translateX="-0.4" android:translateY="0.8">
+        <path android:fillColor="#FFD4FF3A" android:pathData="M28 20L46 42.4V68H66.6L81 86H28Z" />
+    </group>
+</vector>

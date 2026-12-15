@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loser icon concepts, round 2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0e0e0e; color: #fff; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; padding: 48px; width: 1460px; }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  h1 span { color: #d4ff3a; }
+  .sub { color: #707070; margin: 6px 0 32px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .card { background: #060606; border: 1px solid #1d1d1d; border-radius: 20px; padding: 24px; }
+  .row { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 20px; }
+  .big { width: 168px; height: 168px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.6)); }
+  .side { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .round { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; }
+  .tiny { width: 36px; height: 36px; }
+  .round svg, .tiny svg, .big svg, .home svg { width: 100%; height: 100%; display: block; }
+  .n { color: #d4ff3a; font-weight: 700; font-size: 12px; letter-spacing: .1em; }
+  .name { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+  .what { color: #8a8a8a; font-size: 13px; margin-top: 2px; }
+  h2 { font-size: 13px; letter-spacing: .1em; color: #707070; margin: 36px 0 12px; font-weight: 700; }
+  .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .screen { border-radius: 20px; padding: 28px 30px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+  .dark { background: radial-gradient(120% 140% at 20% 0%, #2a3140 0%, #10131a 55%, #050608 100%); }
+  .light { background: radial-gradient(120% 140% at 80% 0%, #f3efe6 0%, #d9d4ca 60%, #bdb7ab 100%); }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .home { width: 58px; height: 58px; border-radius: 30%; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+  .app span { font-size: 11px; }
+  .dark .app span { color: #fff; }
+  .light .app span { color: #222; }
+</style>
+</head>
+<body>
+<h1>Loser <span>icons</span>, round 2</h1>
+<p class="sub">One mark each, on a 108-unit adaptive-icon grid kept inside the safe zone. Black and lime, a 1-unit inner edge, a faint top light.</p>
+<div class="grid" id="grid"></div>
+
+<h2>ON A HOME SCREEN</h2>
+<div class="screens">
+  <div class="screen dark" id="dark"></div>
+  <div class="screen light" id="light"></div>
+</div>
+
+<script>
+const LIME = '#d4ff3a';
+let uid = 0;
+// The tile: black with a soft top light and an inner edge, or lime.
+function tile(id, lime) {
+  const top = lime ? '#e2ff6a' : '#1c1c1c', bottom = lime ? '#c3ef22' : '#000000';
+  return `<defs>
+      <linearGradient id="bg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".55" stop-color="${bottom}"/></linearGradient>
+      <radialGradient id="glow${id}" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="${LIME}" stop-opacity="${lime ? 0 : .10}"/><stop offset="1" stop-color="${LIME}" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="108" height="108" fill="url(#bg${id})"/>
+    <rect width="108" height="108" fill="url(#glow${id})"/>
+    <rect x=".5" y=".5" width="107" height="107" rx="24" fill="none" stroke="${lime ? '#000' : '#fff'}" stroke-opacity=".08"/>`;
+}
+const icons = [
+  ["Descent", "A heavy L whose stem is cut on a downward slope. The mark reads as a letter first and as a drop second.", false,
+   id => `<path d="M33 22L51 31V68H77V86H33Z" fill="${LIME}"/>`],
+  ["Tile", "The same monogram reversed: a black L on lime. The loudest on a home screen.", true,
+   id => `<path d="M33 22L51 31V68H77V86H33Z" fill="#000"/>`],
+  ["Curve", "The trend line alone: a steep drop easing into a flat run, fading in from the top, with today's dot.", false,
+   id => `<defs><linearGradient id="c${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${LIME}" stop-opacity=".15"/><stop offset=".7" stop-color="${LIME}"/></linearGradient></defs>
+     <path d="M25 22C29 60 44 78 76 78" stroke="url(#c${id})" stroke-width="11" fill="none" stroke-linecap="round"/>
+     <circle cx="80" cy="78" r="8" fill="#fff"/>`],
+  ["Gauge", "The home screen's remaining ring, with a small L at the centre.", false,
+   id => `<path d="M32.8 77.2A30 30 0 1 1 75.2 77.2" stroke="#242424" stroke-width="9" fill="none" stroke-linecap="round"/>
+     <path d="M32.8 77.2A30 30 0 1 1 84 56" stroke="${LIME}" stroke-width="9" fill="none" stroke-linecap="round"/>
+     <path d="M48 44V65H63" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="square"/>`],
+  ["Steps", "Three bars stepping down, the last one lit. Every week a little lower.", false,
+   id => `<rect x="22" y="24" width="17" height="60" rx="5" fill="#2a2a2a"/>
+     <rect x="45.5" y="42" width="17" height="42" rx="5" fill="#5c5c5c"/>
+     <rect x="69" y="60" width="17" height="24" rx="5" fill="${LIME}"/>`],
+  ["Down", "An L turned 45°, so it becomes an arrow pointing down.", false,
+   id => `<path d="M24 41L57 74L82 49" stroke="${LIME}" stroke-width="15" fill="none" stroke-linecap="square" stroke-linejoin="miter"/>`],
+  ["Split", "The L in two parts: a white stem standing on a lime base.", false,
+   id => `<rect x="32" y="20" width="18" height="46" rx="4" fill="#fff"/>
+     <rect x="32" y="70" width="46" height="18" rx="4" fill="${LIME}"/>`],
+  ["Level", "A ring with only a little left in it: the level going down.", false,
+   id => `<defs><clipPath id="lv${id}"><circle cx="54" cy="54" r="24"/></clipPath></defs>
+     <circle cx="54" cy="54" r="31" stroke="${LIME}" stroke-width="5" fill="none"/>
+     <rect x="20" y="62" width="70" height="30" fill="${LIME}" clip-path="url(#lv${id})"/>`],
+];
+function svg(i) {
+  const id = ++uid;
+  const [, , lime, mark] = icons[i];
+  return `<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg"><g>${tile(id, lime)}${mark(id)}</g></svg>`;
+}
+const grid = document.getElementById('grid');
+icons.forEach(([name, what], i) => {
+  const c = document.createElement('div');
+  c.className = 'card';
+  c.innerHTML = `<div class="row"><div class="big" style="border-radius:26px;overflow:hidden">${svg(i)}</div>
+      <div class="side"><div class="round">${svg(i)}</div><div class="tiny" style="border-radius:9px;overflow:hidden">${svg(i)}</div></div></div>
+    <div class="n">${String(i + 1).padStart(2, '0')}</div><div class="name">${name}</div><div class="what">${what}</div>`;
+  grid.appendChild(c);
+});
+for (const where of ['dark', 'light']) {
+  const s = document.getElementById(where);
+  icons.forEach((_, i) => {
+    s.insertAdjacentHTML('beforeend', `<div class="app"><div class="home">${svg(i)}</div><span>Loser</span></div>`);
+  });
+}
+</script>
+</body>
+</html>

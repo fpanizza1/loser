@@ -1,0 +1,10 @@
+name = "loser-label"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Secrets (not in this file):
+#   wrangler secret put ANTHROPIC_API_KEY
+#   wrangler secret put LOSER_TOKEN      # the app's "Own endpoint" key
+[vars]
+MODEL = "claude-opus-5-5"

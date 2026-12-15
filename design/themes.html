@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Loser: dark themes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1640px; height: 980px; background: #060607;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    font-feature-settings: "tnum" 1; color: #eee;
+    padding: 36px 40px; overflow: hidden;
+  }
+  header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px; }
+  header h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
+  header p { color: #777; font-size: 15px; }
+  .grid { display: flex; gap: 36px; }
+  .col { width: 360px; }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px; }
+  .meta b { font-size: 16px; font-weight: 600; }
+  .meta span { display: block; color: #777; font-size: 12px; margin-top: 2px; }
+  .sw { display: flex; gap: 5px; }
+  .sw i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ffffff22; }
+  .phone {
+    width: 360px; height: 780px; border-radius: 40px; padding: 22px 22px 20px;
+    border: 1px solid #ffffff18; display: flex; flex-direction: column; position: relative; overflow: hidden;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .hero { text-align: center; margin: 18px 0 14px; }
+  .num { font-size: 68px; font-weight: 650; letter-spacing: -2px; line-height: 1; }
+  .unit { font-size: 13px; margin-top: 6px; letter-spacing: 0.3px; }
+  .bar { height: 6px; border-radius: 3px; overflow: hidden; }
+  .bar > div { height: 100%; border-radius: 3px; }
+  .macros { display: flex; gap: 12px; margin: 6px 0 16px; }
+  .macro { flex: 1; font-size: 11px; }
+  .macro .l { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .macro .bar { height: 4px; }
+  .card { border-radius: 18px; padding: 12px 14px 8px; margin-bottom: 14px; }
+  .card .h { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
+  .card .h b { font-size: 20px; font-weight: 650; letter-spacing: -0.5px; }
+  .list { flex: 1; font-size: 13px; }
+  .list .lh { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 6px; }
+  .row { display: flex; align-items: center; padding: 7px 0; border-bottom: 1px solid; }
+  .row .k { width: 58px; font-weight: 600; }
+  .row .n { flex: 1; }
+  .row .t { font-size: 11px; }
+  .btns { display: flex; gap: 10px; }
+  .btn { flex: 1; height: 52px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 600; }
+  .seg { display: flex; gap: 3px; }
+  .seg i { flex: 1; height: 10px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<header><h1>Loser</h1><p>Four dark themes for the home screen · 1 240 kcal left · 1 510 eaten of 2 750</p></header>
+<div class="grid" id="grid"></div>
+<script>
+const themes = [
+  { name: "Graphite", desc: "Neutral, calm green accent. Line progress.", style: "line", radius: 16,
+    bg: "#0f1012", card: "#17191c", text: "#eceef0", muted: "#7c8189", line: "#ffffff0f", track: "#ffffff12",
+    accent: "#4ade80", accentText: "#06210f", p: "#60a5fa", c: "#fbbf24", f: "#f472b6" },
+  { name: "Midnight", desc: "Deep navy, electric cyan. Progress ring.", style: "ring", radius: 26,
+    bg: "#0a0f1e", card: "#111933", text: "#e6ecff", muted: "#7d88ad", line: "#ffffff10", track: "#ffffff14",
+    accent: "#38bdf8", accentText: "#03202f", p: "#a78bfa", c: "#38bdf8", f: "#f472b6" },
+  { name: "Ember", desc: "Warm charcoal, amber. Segmented meter.", style: "seg", radius: 12,
+    bg: "#14110f", card: "#1e1916", text: "#f5ebe0", muted: "#958676", line: "#ffffff0f", track: "#ffffff14",
+    accent: "#f59e0b", accentText: "#2a1800", p: "#fb7185", c: "#f59e0b", f: "#a3a3a3" },
+  { name: "OLED Mono", desc: "True black, one lime accent. Brutal minimal.", style: "mono", radius: 6,
+    bg: "#000000", card: "#0b0b0b", text: "#ffffff", muted: "#6b6b6b", line: "#ffffff14", track: "#ffffff1a",
+    accent: "#d4ff3a", accentText: "#000000", p: "#ffffff", c: "#bdbdbd", f: "#7a7a7a" },
+];
+
+// 30 days of weigh-ins (deterministic noise) and an EMA trend.
+const days = 30, weights = [];
+for (let i = 0; i < days; i++) {
+  const base = 84.4 - i * 0.062;
+  const noise = Math.sin(i * 1.7) * 0.45 + Math.sin(i * 0.53 + 1) * 0.3 + Math.cos(i * 2.9) * 0.2;
+  weights.push(i % 7 === 5 ? null : base + noise);  // a missed weigh-in now and then
+}
+const trend = []; let ema = weights[0];
+weights.forEach(w => { if (w != null) ema += 0.1 * (w - ema); trend.push(ema); });
+
+function graph(t, w, h) {
+  const lo = 81.8, hi = 85.2;
+  const x = i => 4 + i * (w - 8) / (days - 1), y = v => 6 + (hi - v) / (hi - lo) * (h - 18);
+  const d = trend.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
+  const area = d + ` L ${x(days - 1)} ${h} L ${x(0)} ${h} Z`;
+  const dots = weights.map((v, i) => v == null ? "" :
+    `<circle cx="${x(i)}" cy="${y(v)}" r="${t.style === "mono" ? 1.6 : 2.2}" fill="${t.muted}" opacity="0.55"/>`).join("");
+  const goal = y(82.3);
+  const last = trend[days - 1];
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <defs><linearGradient id="g${t.name}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${t.accent}" stop-opacity="${t.style === "mono" ? 0 : 0.22}"/>
+      <stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="0" x2="${w}" y1="${goal}" y2="${goal}" stroke="${t.muted}" stroke-dasharray="3 4" opacity="0.6"/>
+    <text x="${w - 2}" y="${goal - 4}" font-size="9" fill="${t.muted}" text-anchor="end">goal 82.3</text>
+    <path d="${area}" fill="url(#g${t.name})"/>
+    ${dots}
+    <path d="${d}" fill="none" stroke="${t.accent}" stroke-width="${t.style === "mono" ? 1.5 : 2.5}" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${x(days - 1)}" cy="${y(last)}" r="4" fill="${t.accent}" stroke="${t.card}" stroke-width="2"/>
+  </svg>`;
+}
+
+function hero(t) {
+  const frac = 1510 / 2750;
+  if (t.style === "ring") {
+    const r = 92, C = 2 * Math.PI * r;
+    return `<div class="hero" style="position:relative;height:214px;margin:8px 0 10px">
+      <svg width="214" height="214" style="position:absolute;left:50%;transform:translateX(-50%) rotate(-90deg)">
+        <circle cx="107" cy="107" r="${r}" fill="none" stroke="${t.track}" stroke-width="10"/>
+        <circle cx="107" cy="107" r="${r}" fill="none" stroke="${t.accent}" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="${C * frac} ${C}"/>
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <div class="num" style="font-size:56px">1 240</div>
+        <div class="unit" style="color:${t.muted}">kcal left</div>
+      </div></div>`;
+  }
+  if (t.style === "seg") {
+    const n = 22, on = Math.round(frac * n);
+    const segs = Array.from({ length: n }, (_, i) => `<i style="background:${i < on ? t.accent : t.track}"></i>`).join("");
+    return `<div class="hero"><div class="num" style="color:${t.accent}">1 240</div>
+      <div class="unit" style="color:${t.muted}">kcal left · 1 510 of 2 750</div>
+      <div class="seg" style="margin-top:16px">${segs}</div></div>`;
+  }
+  if (t.style === "mono") {
+    return `<div class="hero" style="text-align:left;margin:26px 0 18px">
+      <div class="unit" style="color:${t.muted};text-transform:uppercase;letter-spacing:2px;font-size:11px;margin:0 0 8px">Remaining</div>
+      <div class="num" style="font-size:96px;letter-spacing:-5px;font-weight:700">1240</div>
+      <div style="height:2px;background:${t.track};margin-top:16px"><div style="height:2px;width:${frac * 100}%;background:${t.accent}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:${t.muted};margin-top:6px"><span>1510 IN</span><span>2750 TARGET</span></div></div>`;
+  }
+  return `<div class="hero"><div class="num">1 240</div>
+    <div class="unit" style="color:${t.muted}">kcal left</div>
+    <div class="bar" style="background:${t.track};margin:16px 10px 0"><div style="width:${frac * 100}%;background:${t.accent}"></div></div></div>`;
+}
+
+function macros(t) {
+  const m = [["P", "Protein", 92, 150, t.p], ["C", "Carbs", 110, 200, t.c], ["F", "Fat", 38, 70, t.f]];
+  return `<div class="macros">${m.map(([s, n, v, g, col]) => `<div class="macro">
+    <div class="l"><span style="color:${t.muted}">${t.style === "mono" ? s : n}</span><span>${v}<span style="color:${t.muted}">/${g}g</span></span></div>
+    <div class="bar" style="background:${t.track}"><div style="width:${v / g * 100}%;background:${col}"></div></div></div>`).join("")}</div>`;
+}
+
+function phone(t) {
+  const items = [["+420", "Oats & yoghurt", "08:10"], ["+610", "◆ Chicken rice bowl", "13:02"], ["+480", "Protein bar, coffee", "16:15"], ["−200", "Correction", "18:40"]];
+  const gear = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${t.muted}" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>`;
+  const scanIco = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M11 9v6M14 9v6M17 9v6"/></svg>`;
+  const r = t.radius;
+  const btn = (label, primary, ico = "") => `<div class="btn" style="border-radius:${r}px;${primary
+    ? `background:${t.accent};color:${t.accentText}` : `background:${t.card};color:${t.text};border:1px solid ${t.line}`}">${ico}${label}</div>`;
+  const mono = t.style === "mono";
+  return `<div class="col">
+    <div class="meta"><div><b>${t.name}</b><span>${t.desc}</span></div>
+      <div class="sw">${[t.bg, t.card, t.accent, t.p, t.f].map(c => `<i style="background:${c}"></i>`).join("")}</div></div>
+    <div class="phone" style="background:${t.bg};color:${t.text}">
+      <div class="top"><span style="color:${t.muted}${mono ? ";text-transform:uppercase;letter-spacing:1.5px;font-size:11px" : ""}">Sun 14 Dec</span>${gear}</div>
+      ${hero(t)}
+      ${macros(t)}
+      <div class="card" style="background:${t.card};border-radius:${r + 2}px;${mono ? `border:1px solid ${t.line}` : ""}">
+        <div class="h"><span><b>82.4</b> <span style="color:${t.muted}">kg trend</span></span>
+          <span style="color:${t.accent};font-weight:600">▼ 0.6 / wk</span></div>
+        ${graph(t, 288, 96)}
+      </div>
+      <div class="list"><div class="lh" style="color:${t.muted}">Today</div>
+        ${items.map(([k, n, tm]) => `<div class="row" style="border-color:${t.line}">
+          <span class="k" style="color:${k[0] === "−" ? t.accent : t.text}">${k}</span>
+          <span class="n">${n}</span><span class="t" style="color:${t.muted}">${tm}</span></div>`).join("")}
+      </div>
+      <div class="btns">${btn("kcal", false, "±&nbsp;")}${btn("scan", true, scanIco)}${btn("kg", false)}</div>
+    </div></div>`;
+}
+
+document.getElementById("grid").innerHTML = themes.map(phone).join("");
+</script>
+</body>
+</html>
