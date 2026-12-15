@@ -331,6 +331,7 @@ fn home(s: &State, k: &Kit, fr: &Frame) -> El {
         .pt(fr.top + 6.0)
         .pb(24.0)
         .child(header)
+        .child(update_card(s))
         .child(hero)
         .child(macros)
         .child(weight_card)
@@ -374,6 +375,35 @@ fn home(s: &State, k: &Kit, fr: &Frame) -> El {
 }
 
 /// The day's steps: always there with steps on, updated from Health Connect.
+/// A newer release: Update, its progress, or what went wrong.
+fn update_card(s: &State) -> El {
+    use crate::update::Update;
+    let Some(r) = s.update.release() else { return el() };
+    let (title, right, tappable) = match &s.update {
+        Update::Downloading(_, pct) => (format!("Downloading {}", r.version), format!("{pct}%"), false),
+        Update::Installing(_) => (format!("Installing {}", r.version), "Confirm".to_owned(), false),
+        Update::Failed(_, e) => (e.clone(), "Retry".to_owned(), true),
+        _ => (format!("Update to {}", r.version), "Update".to_owned(), true),
+    };
+    let mut card = row()
+        .key("update")
+        .w_full()
+        .h(48.0)
+        .mt(10.0)
+        .px(16.0)
+        .gap(12.0)
+        .center_y()
+        .radius(RADIUS)
+        .fill(p().card)
+        .border(1.0, p().line)
+        .child(text(title).font(BODY).color(p().text).truncate().grow(1.0))
+        .child(text(right).font(BODY_STRONG).color(if tappable { p().accent_ink } else { p().muted }));
+    if tappable {
+        card = card.role("button").press_scale(0.98).on_press(|s: &mut State| s.start_update());
+    }
+    card
+}
+
 fn steps_row(s: &State, walked: f64) -> El {
     let n = s.store.steps.get(&s.day).copied().unwrap_or(0);
     let goal = s.store.step_goal();

@@ -12,6 +12,15 @@ class LoserActivity : RuneActivity() {
         LoserBridge.attach(this)
     }
 
+    override fun onNewIntent(intent: Intent) {
+        // The update installer's answer, not a link for the app.
+        if (intent.action == LoserUpdate.ACTION_INSTALL_STATUS) {
+            LoserUpdate.onStatus(this, intent)
+            return
+        }
+        super.onNewIntent(intent)
+    }
+
     override fun onDestroy() {
         LoserBridge.detach(this)
         super.onDestroy()

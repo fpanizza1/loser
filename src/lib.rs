@@ -17,6 +17,7 @@ mod sheets;
 mod pages;
 mod theme;
 mod view;
+mod update;
 mod widget;
 
 use std::fs::OpenOptions;
@@ -297,6 +298,8 @@ pub struct State {
     /// The step goal's celebration playing (its play number).
     pub celebrating: Option<u64>,
     celebrations: u64,
+    /// A newer release, and how far installing it got.
+    pub update: update::Update,
 }
 
 pub(crate) fn edit(v: impl Into<String>) -> TextEdit {
@@ -328,6 +331,7 @@ impl State {
             opened_on: data::today(),
             celebrating: None,
             celebrations: 0,
+            update: update::Update::None,
         };
         if !s.store.settings.ready {
             s.stack.push(Screen::Profile(s.profile_form(), true));
@@ -373,6 +377,47 @@ impl State {
             "scan" => self.start_scan(AmountMode::Log),
             "weight" => self.open_weight(),
             _ => {}
+        }
+    }
+
+    /// The update check found `r`.
+    fn found_update(&mut self, r: update::Release) {
+        let same = self.update.release().is_some_and(|old| old.version == r.version);
+        if !self.update.busy() && !(same && matches!(self.update, update::Update::Failed(..))) {
+            self.update = update::Update::Available(r);
+        }
+    }
+
+    /// Update pressed (or Retry): download the release, check it, and hand it to the installer.
+    pub fn start_update(&mut self) {
+        let Some(r) = self.update.release().cloned() else { return };
+        if self.update.busy() {
+            return;
+        }
+        self.update = update::Update::Downloading(r.clone(), 0);
+        std::thread::spawn(move || {
+            let progress = |pct| {
+                later(move |s, _| {
+                    if let update::Update::Downloading(_, p) = &mut s.update {
+                        *p = pct;
+                    }
+                })
+            };
+            match update::download(&r.asset, progress) {
+                Ok(path) => {
+                    let r2 = r.clone();
+                    later(move |s, _| s.update = update::Update::Installing(r2));
+                    update::install(&path);
+                }
+                Err(e) => later(move |s, _| s.update = update::Update::Failed(r, e)),
+            }
+        });
+    }
+
+    #[cfg_attr(not(target_os = "android"), allow(dead_code))]
+    fn install_failed(&mut self, msg: String) {
+        if let Some(r) = self.update.release().cloned() {
+            self.update = update::Update::Failed(r, if msg.is_empty() { "The install failed".to_owned() } else { msg });
         }
     }
 
@@ -1502,7 +1547,18 @@ pub fn run() {
             android::Capture::Cancelled(msg) => s.scan_cancelled(msg),
             android::Capture::StepsAccess(status) => s.steps_access(status),
             android::Capture::Steps(day, n) => s.got_steps(day, n, tx),
+            android::Capture::InstallFailed(msg) => s.install_failed(msg),
         })
+    });
+    // Updates: at start, then every few hours.
+    std::thread::spawn(|| {
+        update::cleanup();
+        loop {
+            if let Ok(Some(r)) = update::check() {
+                later(move |s, _| s.found_update(r));
+            }
+            std::thread::sleep(update::EVERY);
+        }
     });
     // Steps keep counting while the app is open: read them again every few minutes.
     std::thread::spawn(|| loop {

@@ -408,6 +408,14 @@ pub fn profile(s: &State, f: &ProfileForm, setup: bool, fr: &Frame) -> El {
                 .child(button("Export CSV", false).key("export").on_press(|s: &mut State, tx: &mut Tx| s.export_csv(tx)))
                 .child(note(&format!("{} · {} · {}", count(s.store.live().count(), "entry", "entries"), count(s.store.foods.len(), "product", "products"), count(s.store.meals.len(), "meal", "meals")), pal.muted)),
         ));
+        body = body.child(section(
+            "About",
+            col()
+                .w_full()
+                .gap(4.0)
+                .child(note(&format!("Loser {}", crate::update::CURRENT), pal.muted))
+                .child(note("Food data: Open Food Facts, ODbL", pal.muted)),
+        ));
     }
     let footer = setup.then(|| button("Start", true).key("start").on_press(|s: &mut State| s.finish_setup()));
     let head = if setup { el().h(8.0) } else { header("Settings", None) };

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Open Food Facts and the AI provider. -->
+    <!-- The AI provider and update checks. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- The day's step count, through Health Connect. -->
     <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <!-- Updates from the app itself (src/update.rs): the system installer still asks to confirm. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- No CAMERA permission: the barcode scanner is Google's, the label photo the camera app's. -->
     <queries>

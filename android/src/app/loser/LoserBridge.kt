@@ -49,6 +49,7 @@ object LoserBridge {
     @JvmStatic external fun nativeCancelled(message: String)
     @JvmStatic external fun nativeStepsAccess(status: Int)
     @JvmStatic external fun nativeSteps(day: String, count: Long)
+    @JvmStatic external fun nativeInstallFailed(message: String)
 
     private const val CRASH_FILE = "crash.txt"
     private var crashDir: File? = null
@@ -85,6 +86,17 @@ object LoserBridge {
         Thread({
             while (true) {
                 val what = nativeNextRequest() ?: continue
+                if (what.startsWith("install:")) {
+                    val ctx = appContext
+                    try {
+                        if (ctx == null) nativeInstallFailed("The install failed")
+                        else LoserUpdate.install(ctx, File(what.removePrefix("install:")))
+                    } catch (e: Throwable) {
+                        logError("Update install", e)
+                        nativeInstallFailed(e.message ?: "The install failed")
+                    }
+                    continue
+                }
                 if (what == "widget") {
                     try {
                         appContext?.let { LoserWidget.refresh(it) }

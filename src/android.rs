@@ -23,6 +23,8 @@ pub enum Capture {
     StepsAccess(i32),
     /// A diary day's steps (`YYYY-MM-DD`), or -1 when they couldn't be read.
     Steps(String, i64),
+    /// Installing an update failed or was cancelled.
+    InstallFailed(String),
 }
 
 type ResultFn = Box<dyn Fn(Capture) + Send>;
@@ -73,6 +75,11 @@ pub fn read_steps(day: &str, start_ms: i64, end_ms: i64) {
 /// Redraws the home-screen widget from `widget.json`.
 pub fn update_widget() {
     request("widget");
+}
+
+/// Hands a downloaded update's APK to the system installer (`LoserUpdate`).
+pub fn install(path: &str) {
+    request(&format!("install:{path}"));
 }
 
 /// Opens the share sheet for a file in the app's files directory.
@@ -153,4 +160,11 @@ pub extern "system" fn Java_app_loser_LoserBridge_nativeSteps(env: *mut JNIEnv, 
     if let Some(day) = unsafe { rust_string(env, day) } {
         deliver(Capture::Steps(day, count));
     }
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_app_loser_LoserBridge_nativeInstallFailed(env: *mut JNIEnv, _class: jclass, message: jstring) {
+    // SAFETY: called by ART with a valid env and a live (or null) string reference.
+    let m = unsafe { rust_string(env, message) }.unwrap_or_default();
+    deliver(Capture::InstallFailed(m));
 }
